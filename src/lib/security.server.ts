@@ -60,6 +60,12 @@ export async function currentSession() {
   if (!request) return null;
   const result = await lovable.auth.getSession({ request });
   if (!result) return null;
+  // Register only identities that Lovable Auth has actually signed in. Never infer ownership
+  // from financial rows: imported records can still await identity mapping.
+  const registered = await supabaseAdmin
+    .from("account_cleanup_registry")
+    .upsert({ user_id: result.user.id }, { onConflict: "user_id", ignoreDuplicates: true });
+  if (registered.error) throw new Error("Unable to register account privacy controls");
   return {
     userId: result.user.id,
     email: result.user.email ?? null,

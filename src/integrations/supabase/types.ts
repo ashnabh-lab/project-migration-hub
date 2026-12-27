@@ -14,6 +14,28 @@ export type Database = {
   }
   public: {
     Tables: {
+      account_cleanup_registry: {
+        Row: {
+          checked_at: string
+          leased_until: string
+          registered_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          checked_at?: string
+          leased_until?: string
+          registered_at?: string
+          user_id: string
+        }
+        Update: {
+          checked_at?: string
+          leased_until?: string
+          registered_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       app_sessions: {
         Row: {
           created_at: string
@@ -788,11 +810,18 @@ export type Database = {
     }
     Functions: {
       apply_due_recurring: { Args: { _today: string }; Returns: undefined }
+      claim_account_cleanup: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          user_id: string
+        }[]
+      }
       contribute_goal: {
         Args: { _amount: number; _id: string }
         Returns: undefined
       }
       erase_app_data: { Args: { _user_id: string }; Returns: undefined }
+      erase_deleted_account: { Args: { _user_id: string }; Returns: undefined }
       has_data_consent: { Args: { _type: string }; Returns: boolean }
       has_role: {
         Args: {

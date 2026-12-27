@@ -205,7 +205,7 @@ function Privacy() {
         </Panel>
         <Panel
           title="Erase my app data & delete my account"
-          description="These are two separate actions. First erase app records, then delete your sign-in account from Manage account. Deleting only the sign-in account does not erase app records."
+          description="You can erase records now, or delete your sign-in account in Manage account. The app automatically removes remaining records after confirming that the sign-in account was deleted. Automatic checks start after publication."
         >
           {unverified}
           <label className="finance-label">

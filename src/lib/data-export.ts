@@ -21,6 +21,7 @@ export const EXPORT_TABLES = [
   "mfa_recovery_codes",
   "push_devices",
   "user_roles",
+  "account_cleanup_registry",
   "data_access_events",
 ] as const;
 export type ExportTable = (typeof EXPORT_TABLES)[number];

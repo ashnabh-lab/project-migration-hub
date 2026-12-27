@@ -34,3 +34,5 @@ use the editor.
 - Store migrated financial data in Lovable Cloud and use the generated Lovable Auth clients; original user identities require verified server-side mapping before records are released.
 - Financial modules use server-authenticated, device-bound Cloud clients with consent-controlled RLS; secrets and field encryption stay server-only.
 - Shared market content requires a protected admin role and separate approval; synthetic market observations remain labelled as samples.
+
+- Automatic deletion checks only registered, authenticated app identities and erases records only on explicit Identity API USER_NOT_FOUND; legacy unverified ownership and provider failures never imply deletion.

@@ -49,10 +49,14 @@ function Page() {
               You can withdraw any consent. This stops that feature’s normal reads, new collection
               and processing; existing records remain until erased. You can export your records,
               including records for withdrawn consents. Erase app data removes financial records,
-              consent and access histories, roles and authenticator setup. A device you had signed out
-              stays signed out: only a minimal entry for it is kept. Delete your sign-in
-              account separately through Manage account. Deleting only the sign-in account does not
-              erase application records.
+              consent and access histories, roles and authenticator setup. A device you had signed
+              out stays signed out: only a minimal entry for it is kept. Delete your sign-in account
+              through Manage account. After publication, the app checks five confirmed accounts each
+              hour and automatically erases remaining records when Lovable Auth explicitly confirms
+              an account was deleted. Removal is not immediate; the time depends on how many
+              accounts need checking. Failed checks keep records for retry. Imported records
+              awaiting identity mapping are excluded. Automatic checks are not active in the
+              unpublished preview.
             </p>
           </section>
           <section>

@@ -57,6 +57,13 @@
       "when": 1798367030918,
       "tag": "0007_keep_signed_out_devices_after_erase",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798369592242,
+      "tag": "0008_track_confirmed_accounts_for_deletion_cleanup",
+      "breakpoints": true
     }
   ]
 }

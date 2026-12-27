@@ -9,10 +9,12 @@ const EXPORT_COLUMNS: Partial<Record<ExportTable, string>> = {
   mfa_factors: "kind, confirmed_at, created_at",
   mfa_recovery_codes: "id, created_at, used_at",
   push_devices: "id, created_at",
+  account_cleanup_registry: "user_id, registered_at, checked_at",
 };
 /** Tables without an `id` column are paged by the column that is unique for one user. */
 const EXPORT_ORDER: Partial<Record<ExportTable, string>> = {
   profiles: "user_id",
+  account_cleanup_registry: "user_id",
   planning_settings: "user_id",
   mfa_factors: "user_id",
   data_consents: "data_type",

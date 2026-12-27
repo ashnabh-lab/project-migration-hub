@@ -20,6 +20,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
+import { Route as ApiPublicJobsAccountCleanupRouteImport } from './routes/api/public/jobs/account-cleanup'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,6 +77,12 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicJobsAccountCleanupRoute =
+  ApiPublicJobsAccountCleanupRouteImport.update({
+    id: '/api/public/jobs/account-cleanup',
+    path: '/api/public/jobs/account-cleanup',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/verify': typeof VerifyRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/public/jobs/account-cleanup': typeof ApiPublicJobsAccountCleanupRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -102,6 +110,7 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/verify': typeof VerifyRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/public/jobs/account-cleanup': typeof ApiPublicJobsAccountCleanupRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -116,6 +125,7 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/verify': typeof VerifyRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/public/jobs/account-cleanup': typeof ApiPublicJobsAccountCleanupRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -131,6 +141,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/verify'
     | '/api/auth/$'
+    | '/api/public/jobs/account-cleanup'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -144,6 +155,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/verify'
     | '/api/auth/$'
+    | '/api/public/jobs/account-cleanup'
   id:
     | '__root__'
     | '/'
@@ -157,6 +169,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/verify'
     | '/api/auth/$'
+    | '/api/public/jobs/account-cleanup'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -171,6 +184,7 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   VerifyRoute: typeof VerifyRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiPublicJobsAccountCleanupRoute: typeof ApiPublicJobsAccountCleanupRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -252,6 +266,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/jobs/account-cleanup': {
+      id: '/api/public/jobs/account-cleanup'
+      path: '/api/public/jobs/account-cleanup'
+      fullPath: '/api/public/jobs/account-cleanup'
+      preLoaderRoute: typeof ApiPublicJobsAccountCleanupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -267,6 +288,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   VerifyRoute: VerifyRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiPublicJobsAccountCleanupRoute: ApiPublicJobsAccountCleanupRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
