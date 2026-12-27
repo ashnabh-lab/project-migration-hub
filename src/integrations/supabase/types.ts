@@ -584,6 +584,28 @@ export type Database = {
         }
         Relationships: []
       }
+      practice_workspaces: {
+        Row: {
+          anchor_date: string
+          generator_version: number
+          record_count: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          anchor_date?: string
+          generator_version?: number
+          record_count: number
+          user_id: string
+        }
+        Update: {
+          anchor_date?: string
+          generator_version?: number
+          record_count?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string

@@ -15,6 +15,7 @@ const EXPORT_COLUMNS: Partial<Record<ExportTable, string>> = {
 const EXPORT_ORDER: Partial<Record<ExportTable, string>> = {
   profiles: "user_id",
   account_cleanup_registry: "user_id",
+  practice_workspaces: "user_id",
   planning_settings: "user_id",
   mfa_factors: "user_id",
   data_consents: "data_type",

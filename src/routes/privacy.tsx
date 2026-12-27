@@ -5,7 +5,7 @@ export const Route = createFileRoute("/privacy")({
   head: () =>
     metadata(
       "Privacy policy",
-      "How Personal Fin Manager uses financial data, consent, access logs and your privacy choices.",
+      "How tribemoney uses financial data, consent, access logs and your privacy choices.",
     ),
   component: Page,
 });
@@ -21,12 +21,11 @@ function Page() {
           <section>
             <h2 className="text-lg font-bold">Who to contact</h2>
             <p>
-              Personal Fin Manager’s grievance contact is{" "}
+              tribemoney’s grievance contact is{" "}
               <a className="text-primary underline" href="mailto:ashnabh@gmail.com">
                 ashnabh@gmail.com
               </a>
-              . The legal business identity and formal grievance response timeline are not yet
-              confirmed. This policy must be reviewed before public launch.
+              .
             </p>
           </section>
           <section>
@@ -51,12 +50,11 @@ function Page() {
               including records for withdrawn consents. Erase app data removes financial records,
               consent and access histories, roles and authenticator setup. A device you had signed
               out stays signed out: only a minimal entry for it is kept. Delete your sign-in account
-              through Manage account. After publication, the app checks five confirmed accounts each
+              through Manage account. Scheduled checks inspect up to five confirmed accounts each
               hour and automatically erases remaining records when Lovable Auth explicitly confirms
               an account was deleted. Removal is not immediate; the time depends on how many
               accounts need checking. Failed checks keep records for retry. Imported records
-              awaiting identity mapping are excluded. Automatic checks are not active in the
-              unpublished preview.
+              awaiting identity mapping are excluded.
             </p>
           </section>
           <section>
@@ -81,6 +79,17 @@ function Page() {
               the Bills page, or withdraw consent to stop them on every device. The Sign out button
               stops them on that browser. The automatic sign-out after 15 minutes without activity
               keeps them on, so that reminders still arrive.
+            </p>
+          </section>
+          <section>
+            <h2 className="text-lg font-bold">Practice samples</h2>
+            <p>
+              Public demos use fictional records and do not save your changes. If you choose to
+              populate a signed-in practice workspace, we store only the sample count, reference
+              date and generator version in Lovable Cloud for your account. The fictional records
+              are generated from those settings. They never change your real balances or trigger
+              reminders. You can clear these settings separately; your data download includes them
+              and app-data erasure removes them.
             </p>
           </section>
           <section>

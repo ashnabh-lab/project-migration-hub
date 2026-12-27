@@ -4,10 +4,12 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { ManageAccountButton } from "@lovable.dev/lovable-auth-js";
 import { Workspace, Panel } from "@/components/app/Workspace";
+import { SamplePreview } from "@/components/app/DemoPanels";
 import { metadata } from "@/components/app/page-metadata";
 import { Button } from "@/components/ui/button";
 import { lovable } from "@/integrations/lovable-client";
 import { DATA_TYPES, PURPOSES } from "@/lib/planning";
+import { useLang } from "@/lib/i18n";
 import { LAST_PAYMENT_MODE } from "@/lib/categories";
 import { disablePush } from "@/lib/push";
 import { readConsent, changeConsent } from "@/lib/planning.functions";
@@ -38,6 +40,7 @@ function Page() {
   );
 }
 function Privacy() {
+  const { lang } = useLang();
   const { data: session } = lovable.auth.useSession(),
     qc = useQueryClient();
   const read = useServerFn(readConsent),
@@ -105,15 +108,7 @@ function Privacy() {
       await qc.resetQueries();
     },
   });
-  if (!session)
-    return (
-      <Panel title="Sign in to manage your choices">
-        <p className="mt-3 text-sm">Your consent and data controls are private to your account.</p>
-        <Button asChild className="mt-4">
-          <Link to="/">Go to sign in</Link>
-        </Button>
-      </Panel>
-    );
+  if (!session) return <SamplePreview section="profile" />;
   // Downloading and erasing are refused by the server until this device is verified.
   const unverified = sec.isError && (
     <p className="mb-3 text-sm">
@@ -237,7 +232,7 @@ function Privacy() {
           <div className="mt-4">
             <ManageAccountButton
               client={lovable.auth}
-              locale="en"
+              locale={lang}
               onError={(e) => setError(e.message)}
             >
               <Button variant="outline">Manage account / delete sign-in</Button>

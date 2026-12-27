@@ -6,6 +6,8 @@ import { Workspace, Panel, Stat, DataStatus, ConsentNeeded } from "@/components/
 import { usePlanning } from "@/components/app/use-planning";
 import { metadata } from "@/components/app/page-metadata";
 import { Button } from "@/components/ui/button";
+import { LOCAL_PLANS } from "@/lib/demo-data";
+import { useLang } from "@/lib/i18n";
 import {
   saveGoal,
   saveChallenge,
@@ -41,6 +43,7 @@ function Page() {
   );
 }
 function Goals() {
+  const { lang } = useLang();
   const q = usePlanning(),
     qc = useQueryClient();
   const saveFn = useServerFn(saveGoal),
@@ -127,6 +130,32 @@ function Goals() {
   const current = d.challenges.find((c) => c.month === monthStart(d.today));
   return (
     <div className="grid gap-6">
+      <Panel
+        title={lang === "hi" ? "अपनी ज़िंदगी का प्लान चुनें" : "Start with a local-life plan"}
+        description="Templates only. Set your own amount and date; no scheme terms or returns are assumed. Use Bills & calendar for due-date reminders."
+      >
+        <div className="flex flex-wrap gap-2">
+          {LOCAL_PLANS.map((p) => (
+            <Button
+              variant="outline"
+              key={p.name}
+              onClick={() => {
+                setEditing(null);
+                setForm({
+                  name: lang === "hi" ? p.hi : p.name,
+                  target: "",
+                  saved: "0",
+                  date: "",
+                  rate: "0",
+                  planned: "0",
+                });
+              }}
+            >
+              {p.icon} {lang === "hi" ? p.hi : p.name}
+            </Button>
+          ))}
+        </div>
+      </Panel>
       <div className="grid gap-4 sm:grid-cols-3">
         <Stat
           label="Saved towards your goals"

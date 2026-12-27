@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Workspace, Panel } from "@/components/app/Workspace";
+import { SamplePreview } from "@/components/app/DemoPanels";
 import { metadata } from "@/components/app/page-metadata";
 import { getSecurityState, startTotpSetup, submitSecondStep } from "@/lib/security.functions";
 import { lovable } from "@/integrations/lovable-client";
@@ -52,15 +53,7 @@ function Verify() {
       }
     },
   });
-  if (!session)
-    return (
-      <Panel title="Sign in first">
-        <p className="mt-3 text-sm">Open the sign-in page before setting up an authenticator.</p>
-        <Button asChild className="mt-4">
-          <Link to="/">Go to sign in</Link>
-        </Button>
-      </Panel>
-    );
+  if (!session) return <SamplePreview section="profile" />;
   return (
     <Panel
       title={

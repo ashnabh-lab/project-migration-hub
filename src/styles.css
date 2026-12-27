@@ -83,19 +83,19 @@
 :root {
   --radius: 0.875rem;
   /* Calm and trustworthy: warm paper, deep ink, deep teal. All text pairs pass 7:1 contrast. */
-  --background: oklch(0.975 0.008 95);
+  --background: oklch(0.975 0.014 85);
   --foreground: oklch(0.2 0.03 220);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.2 0.03 220);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.36 0.07 190);
+  --primary: oklch(0.42 0.12 165);
   --primary-foreground: oklch(0.985 0.005 95);
-  --secondary: oklch(0.94 0.02 185);
+  --secondary: oklch(0.94 0.055 160);
   --secondary-foreground: oklch(0.26 0.06 190);
   --muted: oklch(0.945 0.01 95);
   --muted-foreground: oklch(0.4 0.025 220);
-  --accent: oklch(0.93 0.03 185);
+  --accent: oklch(0.95 0.04 280);
   --accent-foreground: oklch(0.24 0.06 190);
   --destructive: oklch(0.48 0.19 27);
   --destructive-foreground: oklch(0.985 0.005 95);
@@ -107,7 +107,7 @@
   --input: oklch(0.62 0.03 210);
   --ring: oklch(0.36 0.07 190);
   --chart-1: oklch(0.36 0.07 190);
-  --chart-2: oklch(0.62 0.13 55);
+  --chart-2: oklch(0.68 0.18 45);
   --chart-3: oklch(0.42 0.11 150);
   --chart-4: oklch(0.55 0.1 260);
   --chart-5: oklch(0.6 0.12 20);
@@ -206,3 +206,35 @@
 /* Let wide content, such as a table, scroll inside its box instead of stretching the page. */
 @layer base { .workspace-content .grid > * { min-width:0; } }
 @media(max-width:900px){.workspace{grid-template-columns:minmax(0,1fr);}.workspace-sidebar{min-width:0;position:static;height:auto;padding:16px;border-right:0;border-bottom:1px solid var(--border);}.workspace-sidebar nav{display:flex;gap:4px;overflow-x:auto;margin-top:14px;}.workspace-nav{white-space:nowrap;padding:9px 12px;font-size:11px;}.nav-label,.sidebar-note{display:none;}.workspace-brand{font-size:16px;}.workspace-content{padding:24px 17px;}.workspace-topbar{padding:14px 17px;}.workspace-footer{padding:24px 17px;}.finance-panel{padding:19px;}}
+
+/* Colour stays in semantic tokens; sample data never shares financial query caches. */
+.spending-spotlight { background:linear-gradient(125deg,var(--primary),var(--success));color:var(--primary-foreground);border-radius:22px;padding:28px;position:relative;overflow:hidden;box-shadow:var(--shadow-card); }
+.spotlight-chip {border:1px solid color-mix(in oklch,var(--primary-foreground) 35%,transparent);border-radius:999px;padding:6px 12px;font-size:10px;}
+.sample-stat {background:var(--secondary);border:1px solid var(--border);padding:18px;border-radius:17px;}
+.sample-stat:nth-child(2) {background:var(--warning-soft);}
+.sample-stat:nth-child(3) {background:var(--accent);}
+.sample-goal {background:var(--accent);padding:20px;border-radius:15px;}
+.sample-goal:nth-child(2n) {background:var(--warning-soft);}
+.sample-goal:nth-child(3n) {background:var(--success-soft);}
+.sample-row {display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);padding:16px 0;}
+.sample-icon {background:var(--secondary);border-radius:13px;display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;font-size:23px;}
+.sample-row:nth-child(3n) .sample-icon {background:var(--warning-soft);}
+.sample-row:nth-child(4n) .sample-icon {background:var(--accent);}
+.sample-chart {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:24px;height:210px;border-bottom:1px solid var(--border);}
+.sample-chart-month {min-width:0;text-align:center;font-size:10px;color:var(--muted-foreground);}
+.sample-bar-pair {height:175px;display:flex;align-items:flex-end;justify-content:center;gap:5px;margin-bottom:8px;background:linear-gradient(to top,var(--muted),transparent);border-radius:8px;}
+.sample-income-bar,.sample-spend-bar {width:25%;border-radius:6px 6px 0 0;background:var(--primary);}
+.sample-spend-bar {background:var(--chart-2);}
+.demo-tab {padding:10px 15px;border:1px solid var(--border);border-radius:999px;background:var(--card);font-size:12px;font-weight:600;}
+.demo-tab.selected {background:var(--primary);color:var(--primary-foreground);border-color:var(--primary);}
+.expense-fab {position:fixed;bottom:24px;right:24px;z-index:30;min-height:56px;border-radius:999px;box-shadow:var(--shadow-card);padding:14px 22px;}
+.workspace-footer {padding-bottom:100px;}
+.welcome-page {max-width:1180px;margin:0 auto;padding:28px;}
+.welcome-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:60px;align-items:center;padding:60px 0;}
+.welcome-picture {padding:22px;border:1px solid var(--border);border-radius:28px;background:linear-gradient(140deg,var(--secondary),var(--accent));box-shadow:var(--shadow-card);transform:rotate(1deg);}
+.welcome-picture .demo-panels {gap:14px;}
+.welcome-picture .spending-spotlight {padding:22px;}
+.welcome-picture .sample-stat {padding:12px;}
+.welcome-picture .sample-chart {height:170px;}
+.welcome-picture .sample-bar-pair {height:135px;}
+@media(max-width:900px) {.welcome-grid{grid-template-columns:minmax(0,1fr);gap:30px;padding:35px 0;}.welcome-page{padding:20px;}.welcome-picture{transform:none;padding:14px;}.workspace-topbar{flex-wrap:wrap;}.workspace-topbar>div{min-width:0;}.workspace-content{overflow-wrap:anywhere;}.workspace-footer{flex-wrap:wrap;}.expense-fab{bottom:16px;right:16px;}.sample-row{flex-wrap:wrap;}.sample-chart{gap:6px;}}

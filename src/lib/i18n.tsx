@@ -29,6 +29,13 @@ export function LangProvider({ initial, children }: { initial: Lang; children: R
     setLangState(l);
   }, []);
   useEffect(() => {
+    const stored = document.cookie
+      .split("; ")
+      .find((c) => c.startsWith("lang="))
+      ?.split("=")[1];
+    if (stored === "en" || stored === "hi") setLangState(stored);
+  }, []);
+  useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
   const value = useMemo(

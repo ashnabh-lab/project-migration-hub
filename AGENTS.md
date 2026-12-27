@@ -37,3 +37,5 @@ use the editor.
 
 - Automatic deletion checks only registered, authenticated app identities and erases records only on explicit Identity API USER_NOT_FOUND; legacy unverified ownership and provider failures never imply deletion.
 - Web push goes through the Firebase Messaging connector from a cron-authenticated job; messages carry only bill type and timing, because they leave the app and can show on locked screens.
+
+- Practice data is generated deterministically from owner-only Cloud settings in a separate module, never inserted into financial tables or read by reminder jobs; export and erasure include those settings.

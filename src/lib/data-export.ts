@@ -22,6 +22,7 @@ export const EXPORT_TABLES = [
   "push_devices",
   "user_roles",
   "account_cleanup_registry",
+  "practice_workspaces",
   "data_access_events",
 ] as const;
 export type ExportTable = (typeof EXPORT_TABLES)[number];

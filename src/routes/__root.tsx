@@ -88,10 +88,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Personal Fin Manager" },
+      { title: "tribemoney" },
       { name: "description", content: "A family savings and money management app." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Personal Fin Manager" },
+      { property: "og:title", content: "tribemoney" },
       { property: "og:description", content: "A family savings and money management app." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -132,7 +132,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <AuthSessionProvider client={lovable.auth} session={session}>
-        <LangProvider initial="en">
+        <LangProvider initial="hi">
           <Outlet />
           <Toaster />
         </LangProvider>

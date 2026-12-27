@@ -325,23 +325,7 @@ export const removePlanningItem = createServerFn({ method: "POST" })
     return { ok: true };
   });
 export const readMarket = createServerFn({ method: "GET" }).handler(async () => {
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const p = await supabaseAdmin
-    .from("market_observations")
-    .select("*")
-    .order("observed_on")
-    .order("id")
-    .limit(1000);
-  checked(p.error);
-  const c = await supabaseAdmin
-    .from("market_commentary")
-    .select("id,topic,body,source,source_url,as_of,approved_at")
-    .eq("status", "approved")
-    .order("created_at", { ascending: false })
-    .order("id")
-    .limit(20);
-  checked(c.error);
-  return { points: p.data ?? [], commentary: c.data ?? [] };
+  throw new Error("Market Insights are unavailable until a licensed data source is connected.");
 });
 export const readAdminMarket = createServerFn({ method: "GET" })
   .middleware([requireVerified])

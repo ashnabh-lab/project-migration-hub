@@ -1,4 +1,4 @@
-import { Link, useRouter } from "@tanstack/react-router";
+import { Link, useRouter, useLocation } from "@tanstack/react-router";
 import { ManageAccountButton, SignInButton, SignOutButton } from "@lovable.dev/lovable-auth-js";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -10,7 +10,8 @@ import {
   ChartNoAxesCombined,
   Bell,
   ShieldCheck,
-  Globe,
+  Plus,
+  Sparkles,
   ArrowUpRight,
 } from "lucide-react";
 import { lovable } from "@/integrations/lovable-client";
@@ -18,6 +19,11 @@ import { disablePush } from "@/lib/push";
 import { Button } from "@/components/ui/button";
 import { getSecurityState } from "@/lib/security.functions";
 import { IdleWatcher } from "./IdleWatcher";
+import { SamplePreview } from "./DemoPanels";
+import { demoSection } from "@/lib/demo-data";
+import { useLang } from "@/lib/i18n";
+import { LangToggle } from "./ui";
+import { EntrySheet } from "./EntrySheet";
 
 const NAV = [
   ["/home", "Overview", Home],
@@ -25,8 +31,8 @@ const NAV = [
   ["/goals", "Goals & savings", Target],
   ["/bills", "Bills & calendar", Bell],
   ["/investments", "Portfolio", ChartNoAxesCombined],
-  ["/market", "Market Insights", Globe],
   ["/profile", "Privacy & security", ShieldCheck],
+  ["/practice", "Practice workspace", Sparkles],
 ] as const;
 export function Workspace({
   title,
@@ -41,12 +47,34 @@ export function Workspace({
 }) {
   const { data: session, isPending } = lovable.auth.useSession();
   const router = useRouter();
+  const location = useLocation();
+  const { lang } = useLang();
+  const [entryOpen, setEntryOpen] = useState(false);
+  const navHindi: Record<string, string> = {
+    "/home": "एक नज़र",
+    "/money": "रुझान",
+    "/goals": "लक्ष्य और बचत",
+    "/bills": "बिल और कैलेंडर",
+    "/investments": "पोर्टफोलियो",
+    "/profile": "गोपनीयता और सुरक्षा",
+    "/practice": "नमूना संसार",
+  };
   const [error, setError] = useState("");
+  const titleHindi: Record<string, string> = {
+    "/home": "पैसे की पूरी तस्वीर",
+    "/money": "अपने पैसों के रुझान समझें",
+    "/goals": "बचत को एक मकसद दें",
+    "/bills": "बिल की तारीखें याद रखें",
+    "/investments": "अपनी संपत्ति की तस्वीर",
+    "/profile": "गोपनीयता और सुरक्षा",
+    "/privacy": "गोपनीयता नीति",
+    "/verify": "अपने खाते की सुरक्षा करें",
+  };
   const stateFn = useServerFn(getSecurityState);
   const state = useQuery({
     queryKey: ["security", session?.user.id],
     queryFn: () => stateFn(),
-    enabled: !!session && !publicPage,
+    enabled: !!session && location.pathname !== "/demo",
     retry: false,
   });
   return (
@@ -55,9 +83,9 @@ export function Workspace({
         <Link to="/home" className="workspace-brand">
           <span className="brand-dot">₹</span>
           <span>
-            Personal Fin
+            tribemoney
             <span className="block text-xs font-normal text-muted-foreground">
-              A little today. More tomorrow.
+              {lang === "hi" ? "आज थोड़ा। कल और बेहतर।" : "A little today. More tomorrow."}
             </span>
           </span>
         </Link>
@@ -72,7 +100,7 @@ export function Workspace({
               activeProps={{ className: "workspace-nav selected" }}
             >
               <Icon size={19} />
-              {label}
+              {lang === "hi" ? navHindi[to] : label}
             </Link>
           ))}
         </nav>
@@ -93,9 +121,10 @@ export function Workspace({
       <div className="workspace-main">
         <header className="workspace-topbar">
           <span className="text-xs font-semibold tracking-widest text-muted-foreground">
-            PERSONAL FIN MANAGER
+            TRIBEMONEY
           </span>
           <div className="flex flex-wrap items-center gap-2">
+            <LangToggle />
             {session ? (
               <>
                 <span className="hidden text-xs text-muted-foreground sm:block">
@@ -103,11 +132,11 @@ export function Workspace({
                 </span>
                 <ManageAccountButton
                   client={lovable.auth}
-                  locale="en"
+                  locale={lang}
                   onError={(e) => setError(e.message)}
                 >
                   <Button variant="ghost" size="sm">
-                    Manage account
+                    {lang === "hi" ? "खाता संभालें" : "Manage account"}
                   </Button>
                 </ManageAccountButton>
                 <SignOutButton
@@ -120,7 +149,7 @@ export function Workspace({
                   onError={(e) => setError(e.message)}
                 >
                   <Button variant="outline" size="sm">
-                    Sign out
+                    {lang === "hi" ? "साइन आउट" : "Sign out"}
                   </Button>
                 </SignOutButton>
               </>
@@ -130,11 +159,11 @@ export function Workspace({
                   client={lovable.auth}
                   callbackURL="/home"
                   errorCallbackURL="/"
-                  locale="en"
+                  locale={lang}
                   onSignedIn={() => void router.invalidate()}
                   onError={(e) => setError(e.message)}
                 >
-                  <Button>Sign in</Button>
+                  <Button>{lang === "hi" ? "साइन इन" : "Sign in"}</Button>
                 </SignInButton>
               )
             )}
@@ -143,7 +172,9 @@ export function Workspace({
         <main className="workspace-content">
           <div className="mb-7">
             <p className="eyebrow">MAKE ROOM FOR WHAT MATTERS</p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+              {lang === "hi" ? (titleHindi[location.pathname] ?? title) : title}
+            </h1>
             <p className="mt-2 text-sm text-muted-foreground">{subtitle}</p>
           </div>
           {error && <p role="alert">{error}</p>}
@@ -155,10 +186,7 @@ export function Workspace({
               text="Your financial records stay locked while we check this device."
             />
           ) : !session ? (
-            <Notice
-              title="Your money stays private"
-              text="Sign in to see your own financial records and consent choices."
-            />
+            <SamplePreview section={demoSection(location.pathname.slice(1))} />
           ) : state.isError ? (
             <Notice
               title="We couldn’t verify this device"
@@ -186,6 +214,27 @@ export function Workspace({
             />
           )}
         </main>
+        {location.pathname !== "/demo" &&
+          (session && state.data?.status === "ok" ? (
+            <>
+              <Button
+                className="expense-fab"
+                aria-label={lang === "hi" ? "खर्च जोड़ें" : "Add expense"}
+                onClick={() => setEntryOpen(true)}
+              >
+                <Plus size={25} />
+                {lang === "hi" ? "खर्च जोड़ें" : "Add expense"}
+              </Button>
+              <EntrySheet open={entryOpen} onOpenChange={setEntryOpen} />
+            </>
+          ) : (
+            <Button asChild className="expense-fab">
+              <Link to="/demo" search={{ page: "home" }}>
+                <Plus size={25} />
+                {lang === "hi" ? "नमूना खर्च आज़माएँ" : "Try an expense"}
+              </Link>
+            </Button>
+          ))}
         <footer className="workspace-footer">
           Made for thoughtful money decisions. <Link to="/privacy">Privacy policy</Link>
         </footer>
