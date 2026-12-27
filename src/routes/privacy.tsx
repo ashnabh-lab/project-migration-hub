@@ -49,7 +49,8 @@ function Page() {
               You can withdraw any consent. This stops that feature’s normal reads, new collection
               and processing; existing records remain until erased. You can export your records,
               including records for withdrawn consents. Erase app data removes financial records,
-              consent and access histories, roles and authenticator setup. Delete your sign-in
+              consent and access histories, roles and authenticator setup. A device you had signed out
+              stays signed out: only a minimal entry for it is kept. Delete your sign-in
               account separately through Manage account. Deleting only the sign-in account does not
               erase application records.
             </p>

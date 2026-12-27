@@ -8,8 +8,10 @@ import { metadata } from "@/components/app/page-metadata";
 import { Button } from "@/components/ui/button";
 import { lovable } from "@/integrations/lovable-client";
 import { DATA_TYPES, PURPOSES } from "@/lib/planning";
+import { LAST_PAYMENT_MODE } from "@/lib/categories";
 import { readConsent, changeConsent } from "@/lib/planning.functions";
-import { exportMyDataPage, eraseMyAppData, EXPORT_TABLES } from "@/lib/privacy.functions";
+import { exportMyDataPage, eraseMyAppData } from "@/lib/privacy.functions";
+import { collectExport } from "@/lib/data-export";
 import {
   getSecurityOverview,
   signOutDevice,
@@ -78,21 +80,12 @@ function Privacy() {
   });
   const exp = useMutation({
     mutationFn: async () => {
-      const result: Record<string, unknown> = {};
-      for (const table of EXPORT_TABLES) {
-        const rows: unknown[] = [];
-        let offset = 0;
-        for (;;) {
-          const page = await exportFn({ data: { table, offset } });
-          rows.push(...(JSON.parse(page.json) as unknown[]));
-          if (page.count === 0) break;
-          offset += page.count;
-        }
-        result[table] = rows;
-      }
+      const data = await collectExport((request) => exportFn({ data: request }));
+      const user = session?.user;
+      const account = { id: user?.id, email: user?.email, name: user?.name };
       setFile(
         new Blob(
-          [JSON.stringify({ exportedAt: new Date().toISOString(), data: result }, null, 2)],
+          [JSON.stringify({ exportedAt: new Date().toISOString(), account, data }, null, 2)],
           { type: "application/json" },
         ),
       );
@@ -101,8 +94,13 @@ function Privacy() {
   const erase = useMutation({
     mutationFn: () => eraseFn({ data: { confirmation: confirm as "DELETE MY DATA" } }),
     onSuccess: async () => {
+      window.localStorage.removeItem(LAST_PAYMENT_MODE);
       setFile(null);
-      await qc.invalidateQueries();
+      setRecovery([]);
+      setConfirm("");
+      exp.reset();
+      // Reset, not invalidate: erased devices and records must not stay on screen from the cache.
+      await qc.resetQueries();
     },
   });
   if (!session)
@@ -114,6 +112,15 @@ function Privacy() {
         </Button>
       </Panel>
     );
+  // Downloading and erasing are refused by the server until this device is verified.
+  const unverified = sec.isError && (
+    <p className="mb-3 text-sm">
+      Confirm your authenticator before downloading or erasing your data.{" "}
+      <Link to="/verify" className="text-primary underline">
+        Confirm code
+      </Link>
+    </p>
+  );
   return (
     <div className="grid gap-6">
       <Panel
@@ -161,7 +168,12 @@ function Privacy() {
           title="Download my data"
           description="Prepare a complete JSON export of your own application records, including withdrawn-consent records. An authenticator-verified device is required."
         >
-          <Button variant="outline" onClick={() => exp.mutate()} disabled={exp.isPending}>
+          {unverified}
+          <Button
+            variant="outline"
+            onClick={() => exp.mutate()}
+            disabled={exp.isPending || sec.isError}
+          >
             {exp.isPending ? "Preparing your export…" : "Prepare my data download"}
           </Button>
           {file && (
@@ -185,11 +197,17 @@ function Privacy() {
             Export stays in this open page, not browser storage. It includes private data; store it
             safely.
           </p>
+          {exp.isError && (
+            <p role="alert" className="mt-3 text-sm text-destructive">
+              Your download could not be prepared. Confirm your authenticator and try again.
+            </p>
+          )}
         </Panel>
         <Panel
           title="Erase my app data & delete my account"
           description="These are two separate actions. First erase app records, then delete your sign-in account from Manage account. Deleting only the sign-in account does not erase app records."
         >
+          {unverified}
           <label className="finance-label">
             Type DELETE MY DATA to erase all app records
             <input
@@ -201,7 +219,7 @@ function Privacy() {
           <Button
             className="mt-3"
             variant="destructive"
-            disabled={confirm !== "DELETE MY DATA" || erase.isPending}
+            disabled={confirm !== "DELETE MY DATA" || erase.isPending || sec.isError}
             onClick={() => {
               if (
                 window.confirm(
@@ -222,6 +240,11 @@ function Privacy() {
               <Button variant="outline">Manage account / delete sign-in</Button>
             </ManageAccountButton>
           </div>
+          {erase.isError && (
+            <p role="alert" className="mt-3 text-sm text-destructive">
+              Your data was not erased. Confirm your authenticator and try again.
+            </p>
+          )}
           {erase.isSuccess && (
             <p className="mt-3 text-sm">
               Your app records were erased. Now open Manage account to delete your sign-in account.
@@ -329,12 +352,7 @@ function Privacy() {
           before public launch.
         </p>
       </Panel>
-      {(update.isError ||
-        exp.isError ||
-        erase.isError ||
-        rec.isError ||
-        revoke.isError ||
-        error) && (
+      {(update.isError || rec.isError || revoke.isError || error) && (
         <p role="alert" className="text-destructive">
           The action could not complete. Confirm your authenticator and try again. {error}
         </p>

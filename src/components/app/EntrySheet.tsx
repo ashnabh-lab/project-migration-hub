@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { categoriesFor, PAYMENT_MODES, type Kind } from "@/lib/categories";
+import { categoriesFor, LAST_PAYMENT_MODE, PAYMENT_MODES, type Kind } from "@/lib/categories";
 import { addEntry, updateEntry } from "@/lib/finance.functions";
 import { todayISO } from "@/lib/format";
 import { useLang } from "@/lib/i18n";
@@ -20,8 +20,6 @@ export type EditableEntry = {
   payment_mode: string;
   note: string | null;
 };
-
-const LAST_MODE = "pfm:lastMode";
 
 export function EntrySheet({
   open,
@@ -63,7 +61,7 @@ export function EntrySheet({
       setAmount("");
       setCategory("food");
       setDate(todayISO());
-      setMode(window.localStorage.getItem(LAST_MODE) ?? "cash");
+      setMode(window.localStorage.getItem(LAST_PAYMENT_MODE) ?? "cash");
       setNote("");
       setMore(false);
     }
@@ -92,7 +90,7 @@ export function EntrySheet({
       });
     },
     onSuccess: async () => {
-      window.localStorage.setItem(LAST_MODE, mode);
+      window.localStorage.setItem(LAST_PAYMENT_MODE, mode);
       toast.success(t("entrySaved"));
       onOpenChange(false);
       await qc.invalidateQueries();

@@ -26,6 +26,9 @@ export const INCOME_CATEGORIES: Item[] = [
   { id: "other_income", en: "Other", hi: "अन्य", icon: "➕" },
 ];
 
+/** Browser storage key for the payment choice last used on this device. */
+export const LAST_PAYMENT_MODE = "pfm:lastMode";
+
 export const PAYMENT_MODES: Item[] = [
   { id: "cash", en: "Cash", hi: "नकद", icon: "💵" },
   { id: "upi", en: "UPI", hi: "UPI", icon: "📱" },
