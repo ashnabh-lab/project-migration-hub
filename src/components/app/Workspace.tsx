@@ -14,6 +14,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { lovable } from "@/integrations/lovable-client";
+import { disablePush } from "@/lib/push";
 import { Button } from "@/components/ui/button";
 import { getSecurityState } from "@/lib/security.functions";
 import { IdleWatcher } from "./IdleWatcher";
@@ -112,7 +113,10 @@ export function Workspace({
                 <SignOutButton
                   client={lovable.auth}
                   callbackURL="/"
-                  onSignedOut={() => void router.invalidate()}
+                  onSignedOut={() => {
+                    void disablePush();
+                    void router.invalidate();
+                  }}
                   onError={(e) => setError(e.message)}
                 >
                   <Button variant="outline" size="sm">

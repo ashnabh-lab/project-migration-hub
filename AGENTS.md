@@ -36,3 +36,4 @@ use the editor.
 - Shared market content requires a protected admin role and separate approval; synthetic market observations remain labelled as samples.
 
 - Automatic deletion checks only registered, authenticated app identities and erases records only on explicit Identity API USER_NOT_FOUND; legacy unverified ownership and provider failures never imply deletion.
+- Web push goes through the Firebase Messaging connector from a cron-authenticated job; messages carry only bill type and timing, because they leave the app and can show on locked screens.

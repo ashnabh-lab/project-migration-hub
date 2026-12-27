@@ -80,6 +80,7 @@ export type Database = {
           id: string
           name: string
           paid: boolean
+          push_reminded_on: string | null
           reminders_enabled: boolean
           repeats_monthly: boolean
           user_id: string
@@ -94,6 +95,7 @@ export type Database = {
           id?: string
           name: string
           paid?: boolean
+          push_reminded_on?: string | null
           reminders_enabled?: boolean
           repeats_monthly?: boolean
           user_id?: string
@@ -107,6 +109,7 @@ export type Database = {
           id?: string
           name?: string
           paid?: boolean
+          push_reminded_on?: string | null
           reminders_enabled?: boolean
           repeats_monthly?: boolean
           user_id?: string
@@ -616,20 +619,26 @@ export type Database = {
         Row: {
           created_at: string
           id: string
+          session_key: string | null
           token_enc: string
+          token_hash: string | null
           user_id: string
         }
         ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
+          session_key?: string | null
           token_enc: string
+          token_hash?: string | null
           user_id: string
         }
         Update: {
           created_at?: string
           id?: string
+          session_key?: string | null
           token_enc?: string
+          token_hash?: string | null
           user_id?: string
         }
         Relationships: []

@@ -21,6 +21,7 @@ import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 import { Route as ApiPublicJobsAccountCleanupRouteImport } from './routes/api/public/jobs/account-cleanup'
+import { Route as ApiPublicJobsBillRemindersRouteImport } from './routes/api/public/jobs/bill-reminders'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -83,6 +84,12 @@ const ApiPublicJobsAccountCleanupRoute =
     path: '/api/public/jobs/account-cleanup',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicJobsBillRemindersRoute =
+  ApiPublicJobsBillRemindersRouteImport.update({
+    id: '/api/public/jobs/bill-reminders',
+    path: '/api/public/jobs/bill-reminders',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -97,6 +104,7 @@ export interface FileRoutesByFullPath {
   '/verify': typeof VerifyRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/public/jobs/account-cleanup': typeof ApiPublicJobsAccountCleanupRoute
+  '/api/public/jobs/bill-reminders': typeof ApiPublicJobsBillRemindersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -111,6 +119,7 @@ export interface FileRoutesByTo {
   '/verify': typeof VerifyRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/public/jobs/account-cleanup': typeof ApiPublicJobsAccountCleanupRoute
+  '/api/public/jobs/bill-reminders': typeof ApiPublicJobsBillRemindersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -126,6 +135,7 @@ export interface FileRoutesById {
   '/verify': typeof VerifyRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/public/jobs/account-cleanup': typeof ApiPublicJobsAccountCleanupRoute
+  '/api/public/jobs/bill-reminders': typeof ApiPublicJobsBillRemindersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -142,6 +152,7 @@ export interface FileRouteTypes {
     | '/verify'
     | '/api/auth/$'
     | '/api/public/jobs/account-cleanup'
+    | '/api/public/jobs/bill-reminders'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -156,6 +167,7 @@ export interface FileRouteTypes {
     | '/verify'
     | '/api/auth/$'
     | '/api/public/jobs/account-cleanup'
+    | '/api/public/jobs/bill-reminders'
   id:
     | '__root__'
     | '/'
@@ -170,6 +182,7 @@ export interface FileRouteTypes {
     | '/verify'
     | '/api/auth/$'
     | '/api/public/jobs/account-cleanup'
+    | '/api/public/jobs/bill-reminders'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -185,6 +198,7 @@ export interface RootRouteChildren {
   VerifyRoute: typeof VerifyRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiPublicJobsAccountCleanupRoute: typeof ApiPublicJobsAccountCleanupRoute
+  ApiPublicJobsBillRemindersRoute: typeof ApiPublicJobsBillRemindersRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -273,6 +287,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicJobsAccountCleanupRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/jobs/bill-reminders': {
+      id: '/api/public/jobs/bill-reminders'
+      path: '/api/public/jobs/bill-reminders'
+      fullPath: '/api/public/jobs/bill-reminders'
+      preLoaderRoute: typeof ApiPublicJobsBillRemindersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -289,6 +310,7 @@ const rootRouteChildren: RootRouteChildren = {
   VerifyRoute: VerifyRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiPublicJobsAccountCleanupRoute: ApiPublicJobsAccountCleanupRoute,
+  ApiPublicJobsBillRemindersRoute: ApiPublicJobsBillRemindersRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

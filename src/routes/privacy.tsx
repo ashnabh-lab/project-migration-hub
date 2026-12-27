@@ -74,10 +74,12 @@ function Page() {
           <section>
             <h2 className="text-lg font-bold">Reminders and external services</h2>
             <p>
-              Email and web push delivery are not active. No sender domain or web push service is
-              connected. In-app due-date notices need only your bill consent. External reminder
-              delivery requires separate notification consent and connection setup; no external
-              reminder is sent before then.
+              Email reminders are not active. Push reminders are sent only if you give notification
+              and bill consent and turn them on for a device. They are delivered through Google
+              Firebase Cloud Messaging and say the type of bill and when it is due, never its name
+              or amount. The identifier for your device is stored encrypted. Turn reminders off on
+              the Bills page, or withdraw consent to stop them on every device. Signing out stops
+              them on that browser.
             </p>
           </section>
           <section>

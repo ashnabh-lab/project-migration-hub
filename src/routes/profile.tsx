@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { lovable } from "@/integrations/lovable-client";
 import { DATA_TYPES, PURPOSES } from "@/lib/planning";
 import { LAST_PAYMENT_MODE } from "@/lib/categories";
+import { disablePush } from "@/lib/push";
 import { readConsent, changeConsent } from "@/lib/planning.functions";
 import { exportMyDataPage, eraseMyAppData } from "@/lib/privacy.functions";
 import { collectExport } from "@/lib/data-export";
@@ -95,6 +96,7 @@ function Privacy() {
     mutationFn: () => eraseFn({ data: { confirmation: confirm as "DELETE MY DATA" } }),
     onSuccess: async () => {
       window.localStorage.removeItem(LAST_PAYMENT_MODE);
+      await disablePush();
       setFile(null);
       setRecovery([]);
       setConfirm("");
@@ -146,7 +148,8 @@ function Privacy() {
                   </p>
                   {type === "notifications" && (
                     <p className="mt-2 text-xs text-warning">
-                      Delivery is not active: email domain and web push connection are not set up.
+                      Email is not active yet. Push notifications are turned on for each device
+                      under Bills & calendar.
                     </p>
                   )}
                 </div>

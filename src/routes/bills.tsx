@@ -6,6 +6,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Workspace, Panel, DataStatus, ConsentNeeded } from "@/components/app/Workspace";
 import { usePlanning } from "@/components/app/use-planning";
 import { metadata } from "@/components/app/page-metadata";
+import { PushReminders } from "@/components/app/PushReminders";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -85,10 +86,12 @@ function Bills() {
   return (
     <div className="grid gap-6">
       <div className="rounded-xl border border-warning/20 bg-warning-soft p-4 text-xs leading-relaxed">
-        Email reminders are not active: an owned sender domain is needed. Web push was not
-        connected. The app shows due dates and 7-day, 1-day and due-today reminders here; it does
-        not claim external delivery.
+        Email reminders are not active: an owned sender domain is needed. Due dates and reminders
+        also show on this page.
       </div>
+      <PushReminders
+        consented={d.consents.some((c) => c.data_type === "notifications" && c.granted)}
+      />
       <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
         <Panel title="Your bill calendar">
           <div className="my-4 flex justify-between items-center">
@@ -217,7 +220,7 @@ function Bills() {
                 checked={f.remind}
                 onChange={(e) => setF({ ...f, remind: e.target.checked })}
               />
-              Show 7-day, 1-day and due-today reminders
+              Remind me 7 days before, 1 day before and on the day
             </label>
             <Button type="submit" disabled={save.isPending}>
               Save bill

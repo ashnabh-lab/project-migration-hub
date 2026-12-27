@@ -16,5 +16,5 @@ export const requireVerified = createMiddleware({ type: "function" })
     const supabase = await deviceClient(context.userId, cur.sessionKey);
     const { logAccess } = await import("./private-fields.server");
     await logAccess(context.userId, "verified request", "financial data");
-    return next({ context: { supabase } });
+    return next({ context: { supabase, sessionKey: cur.sessionKey } });
   });

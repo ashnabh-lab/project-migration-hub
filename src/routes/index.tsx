@@ -7,6 +7,7 @@ import {
 } from "@lovable.dev/lovable-auth-js";
 import { useState } from "react";
 import { lovable } from "@/integrations/lovable-client";
+import { disablePush } from "@/lib/push";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
@@ -85,7 +86,10 @@ function Index() {
               <SignOutButton
                 client={lovable.auth}
                 callbackURL="/"
-                onSignedOut={() => void router.invalidate()}
+                onSignedOut={() => {
+                  void disablePush();
+                  void router.invalidate();
+                }}
                 onError={(e) => setAuthError(e.message)}
               >
                 <Button variant="outline" size="touch">
