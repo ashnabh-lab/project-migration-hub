@@ -79,7 +79,7 @@ export function compareWithAverage(rows: MonthRow[], current: string) {
         current: cur,
         average: avg,
         changePct,
-        rising: changePct !== null && changePct >= RISING_PCT && cur - avg >= MIN_DIFFERENCE,
+        rising: monthsWithData === 3 && changePct !== null && changePct >= RISING_PCT && cur - avg >= MIN_DIFFERENCE,
       };
     })
     .sort((a, b) => b.current - a.current);

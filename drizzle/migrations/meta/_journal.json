@@ -22,6 +22,27 @@
       "when": 1798360706347,
       "tag": "0002_import_family_finance",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798361180657,
+      "tag": "0003_financial_planning_privacy",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798361292743,
+      "tag": "0004_atomic_finance_privacy",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798361346219,
+      "tag": "0005_bind_finance_to_verified_device",
+      "breakpoints": true
     }
   ]
 }

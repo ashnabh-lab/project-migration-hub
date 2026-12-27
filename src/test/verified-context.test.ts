@@ -9,6 +9,8 @@ vi.mock("@tanstack/react-start", () => ({
 }));
 vi.mock("@/integrations/supabase/auth-middleware", () => ({ requireSupabaseAuth: {} }));
 vi.mock("@/lib/security.server", () => ({ checkSecurity }));
+vi.mock("@/lib/device-client.server", () => ({ deviceClient: vi.fn().mockResolvedValue({}) }));
+vi.mock("@/lib/private-fields.server", () => ({ logAccess: vi.fn().mockResolvedValue(undefined) }));
 import "@/lib/require-verified";
 
 describe("verified financial request identity", () => {

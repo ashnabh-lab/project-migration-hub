@@ -10,8 +10,8 @@ export const Route = createFileRoute("/")({
     ...(typeof s["error_description"] === "string" ? { error_description: s["error_description"] } : {}),
   }),
   head: () => ({ meta: [
-    { title: "Personal Fin Manager — Project preview" },
-    { name: "description", content: "Personal Fin Manager source project, migrated to Lovable." },
+    { title: "Personal Fin Manager — Your money, simplified" },
+    { name: "description", content: "Plan your savings, understand your spending and keep your financial data private." },
     { property: "og:title", content: "Personal Fin Manager" },
     { property: "og:description", content: "A family savings and money management app." },
     { property: "og:type", content: "website" },
@@ -27,12 +27,12 @@ function Index() {
   const [authError, setAuthError] = useState<string | null>(null);
   return (
     <main className="mx-auto max-w-lg px-5 py-12">
-      <p className="text-sm font-semibold uppercase tracking-widest text-primary">Source project preview</p>
+      <p className="text-sm font-semibold uppercase tracking-widest text-primary">YOUR MONEY, SIMPLIFIED</p>
       <h1 className="mt-3 text-3xl font-bold tracking-tight">Personal Fin Manager</h1>
       <p className="mt-3 text-muted-foreground">Save a little every month. See your family's money grow.</p>
       <section className="mt-8 rounded-2xl border bg-card p-5 shadow-card">
-        <h2 className="text-lg font-semibold">Your project is here</h2>
-        <p className="mt-2 text-muted-foreground">The archive’s finance helpers and page files have been imported. Its main screens were holding pages, not a finished money-management app. No existing records were included.</p>
+        <h2 className="text-lg font-semibold">A small step towards a calmer financial life</h2>
+        <p className="mt-2 text-muted-foreground">Understand your spending, give your savings a purpose and keep track of what you own. Your records stay private; choose what to share before you begin.</p>
         <div className="mt-5 grid grid-cols-2 gap-2">
           {(["home", "money", "goals", "investments", "profile", "verify"] as const).map((page) => (
             <Button key={page} variant="outline" size="touch" asChild>
@@ -53,8 +53,8 @@ function Index() {
           </>
         ) : (
           <div className="mt-4 flex flex-wrap gap-2">
-            <SignInButton client={lovable.auth} callbackURL="/" errorCallbackURL="/" locale="en" onSignedIn={() => void router.invalidate()} onError={(e) => setAuthError(e.message)}><Button size="touch">Sign in</Button></SignInButton>
-            <SignUpButton client={lovable.auth} callbackURL="/" errorCallbackURL="/" locale="en" onSignedIn={() => void router.invalidate()} onError={(e) => setAuthError(e.message)}><Button variant="outline" size="touch">Create account</Button></SignUpButton>
+            <SignInButton client={lovable.auth} callbackURL="/home" errorCallbackURL="/" locale="en" onSignedIn={() => void router.invalidate()} onError={(e) => setAuthError(e.message)}><Button size="touch">Sign in</Button></SignInButton>
+            <SignUpButton client={lovable.auth} callbackURL="/home" errorCallbackURL="/" locale="en" onSignedIn={() => void router.invalidate()} onError={(e) => setAuthError(e.message)}><Button variant="outline" size="touch">Create account</Button></SignUpButton>
           </div>
         )}
         {(authError || search.error) && <p role="alert" className="mt-3 text-destructive">Sign-in did not complete. {authError ?? search.error_description}</p>}

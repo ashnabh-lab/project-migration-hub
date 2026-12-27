@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import { AuthSessionProvider } from "@lovable.dev/lovable-auth-js";
 import { loadSession } from "@/integrations/auth/session";
 import { lovable } from "@/integrations/lovable-client";
+import { Toaster } from "@/components/ui/sonner";
 import { LangProvider } from "@/lib/i18n";
 
 import appCss from "../styles.css?url";
@@ -133,6 +134,7 @@ function RootComponent() {
       <AuthSessionProvider client={lovable.auth} session={session}>
         <LangProvider initial="en">
           <Outlet />
+          <Toaster />
         </LangProvider>
       </AuthSessionProvider>
     </QueryClientProvider>

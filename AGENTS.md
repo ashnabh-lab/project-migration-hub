@@ -32,4 +32,5 @@ use the editor.
 ## Application architecture
 - Keep TanStack Start and the target's pinned router versions; imported source uses the same stack.
 - Store migrated financial data in Lovable Cloud and use the generated Lovable Auth clients; original user identities require verified server-side mapping before records are released.
-- Preserve the archive's holding-page scope; do not present unfinished source screens as working financial features.
+- Financial modules use server-authenticated, device-bound Cloud clients with consent-controlled RLS; secrets and field encryption stay server-only.
+- Shared market content requires a protected admin role and separate approval; synthetic market observations remain labelled as samples.

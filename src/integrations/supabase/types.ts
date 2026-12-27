@@ -51,32 +51,38 @@ export type Database = {
       bills: {
         Row: {
           amount: number
+          bill_type: string
           created_at: string
           due_date: string
           id: string
           name: string
           paid: boolean
+          reminders_enabled: boolean
           repeats_monthly: boolean
           user_id: string
         }
         ComputedFields: never
         Insert: {
           amount: number
+          bill_type?: string
           created_at?: string
           due_date: string
           id?: string
           name: string
           paid?: boolean
+          reminders_enabled?: boolean
           repeats_monthly?: boolean
           user_id?: string
         }
         Update: {
           amount?: number
+          bill_type?: string
           created_at?: string
           due_date?: string
           id?: string
           name?: string
           paid?: boolean
+          reminders_enabled?: boolean
           repeats_monthly?: boolean
           user_id?: string
         }
@@ -103,6 +109,84 @@ export type Database = {
           created_at?: string
           id?: string
           monthly_limit?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      consent_events: {
+        Row: {
+          created_at: string
+          data_type: string
+          granted: boolean
+          id: string
+          policy_version: string
+          purpose: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          data_type: string
+          granted: boolean
+          id?: string
+          policy_version?: string
+          purpose: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          data_type?: string
+          granted?: boolean
+          id?: string
+          policy_version?: string
+          purpose?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      data_access_events: {
+        Row: {
+          action: string
+          created_at: string
+          data_type: string
+          id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          created_at?: string
+          data_type: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          data_type?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      data_consents: {
+        Row: {
+          data_type: string
+          granted: boolean
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          data_type: string
+          granted?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          data_type?: string
+          granted?: boolean
+          updated_at?: string
           user_id?: string
         }
         Relationships: []
@@ -134,9 +218,11 @@ export type Database = {
       }
       goals: {
         Row: {
+          assumed_return: number
           created_at: string
           id: string
           name: string
+          planned_monthly: number
           saved_amount: number
           target_amount: number
           target_date: string | null
@@ -145,9 +231,11 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          assumed_return?: number
           created_at?: string
           id?: string
           name: string
+          planned_monthly?: number
           saved_amount?: number
           target_amount: number
           target_date?: string | null
@@ -155,9 +243,11 @@ export type Database = {
           user_id?: string
         }
         Update: {
+          assumed_return?: number
           created_at?: string
           id?: string
           name?: string
+          planned_monthly?: number
           saved_amount?: number
           target_amount?: number
           target_date?: string | null
@@ -271,6 +361,80 @@ export type Database = {
         }
         Relationships: []
       }
+      market_commentary: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          as_of: string
+          body: string
+          created_at: string
+          created_by: string
+          id: string
+          source: string
+          source_url: string
+          status: string
+          topic: string
+        }
+        ComputedFields: never
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          as_of: string
+          body: string
+          created_at?: string
+          created_by: string
+          id?: string
+          source: string
+          source_url: string
+          status?: string
+          topic: string
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          as_of?: string
+          body?: string
+          created_at?: string
+          created_by?: string
+          id?: string
+          source?: string
+          source_url?: string
+          status?: string
+          topic?: string
+        }
+        Relationships: []
+      }
+      market_observations: {
+        Row: {
+          id: string
+          observed_on: string
+          sample: boolean
+          series: string
+          source: string
+          source_url: string | null
+          value: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          observed_on: string
+          sample?: boolean
+          series: string
+          source: string
+          source_url?: string | null
+          value: number
+        }
+        Update: {
+          id?: string
+          observed_on?: string
+          sample?: boolean
+          series?: string
+          source?: string
+          source_url?: string | null
+          value?: number
+        }
+        Relationships: []
+      }
       mfa_factors: {
         Row: {
           confirmed_at: string | null
@@ -330,6 +494,68 @@ export type Database = {
         }
         Relationships: []
       }
+      planning_settings: {
+        Row: {
+          emergency_months: number
+          target_mix: NonNullable<Json>
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          emergency_months?: number
+          target_mix?: NonNullable<Json>
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          emergency_months?: number
+          target_mix?: NonNullable<Json>
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      portfolio_holdings: {
+        Row: {
+          asset_type: string
+          created_at: string
+          id: string
+          invested: number
+          name_enc: string
+          price: number
+          price_date: string
+          price_source: string
+          units: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          asset_type: string
+          created_at?: string
+          id?: string
+          invested: number
+          name_enc: string
+          price: number
+          price_date: string
+          price_source: string
+          units: number
+          user_id?: string
+        }
+        Update: {
+          asset_type?: string
+          created_at?: string
+          id?: string
+          invested?: number
+          name_enc?: string
+          price?: number
+          price_date?: string
+          price_source?: string
+          units?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
@@ -357,6 +583,28 @@ export type Database = {
           onboarding_step?: number
           risk_comfort?: string | null
           updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      push_devices: {
+        Row: {
+          created_at: string
+          id: string
+          token_enc: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          token_enc: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          token_enc?: string
           user_id?: string
         }
         Relationships: []
@@ -400,6 +648,31 @@ export type Database = {
           next_date?: string
           note?: string | null
           payment_mode?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      saving_challenges: {
+        Row: {
+          created_at: string
+          id: string
+          month: string
+          target: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          month: string
+          target: number
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          month?: string
+          target?: number
           user_id?: string
         }
         Relationships: []
@@ -484,11 +757,44 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      apply_due_recurring: { Args: { _today: string }; Returns: undefined }
+      contribute_goal: {
+        Args: { _amount: number; _id: string }
+        Returns: undefined
+      }
+      erase_app_data: { Args: { _user_id: string }; Returns: undefined }
+      has_data_consent: { Args: { _type: string }; Returns: boolean }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
       has_verified_second_step: {
         Args: Record<PropertyKey, never>
         Returns: boolean
@@ -511,9 +817,13 @@ export type Database = {
           total: number
         }[]
       }
+      set_data_consent: {
+        Args: { _granted: boolean; _purpose: string; _type: string }
+        Returns: undefined
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -640,6 +950,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const

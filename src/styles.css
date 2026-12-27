@@ -175,3 +175,32 @@
     line-height: 1.5;
   }
 }
+
+@layer base {
+ button, a, input { -webkit-tap-highlight-color: transparent; }
+ input, textarea { accent-color: var(--primary); }
+}
+.workspace { min-height:100vh; display:grid; grid-template-columns:248px minmax(0,1fr); }
+.workspace-sidebar { background:var(--card); border-right:1px solid var(--border); padding:32px 20px; position:sticky; top:0; height:100vh; }
+.workspace-brand { display:flex; align-items:center; gap:11px; font-size:17px; font-weight:750; line-height:1.6; }
+.brand-dot { background:var(--primary);color:var(--primary-foreground);width:39px;height:43px;border-radius:12px;display:grid;place-items:center;font-size:24px; }
+.nav-label { font-size:9px;font-weight:650;letter-spacing:.12em;color:var(--muted-foreground);margin:42px 13px 13px; }
+.workspace-nav { display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:10px;font-size:12px;color:var(--muted-foreground);margin:4px 0; }
+.workspace-nav:hover {background:var(--muted);}
+.workspace-nav.selected {background:var(--secondary);color:var(--primary);font-weight:700;}
+.sidebar-note { margin-top:48px; padding:18px;border-radius:14px;background:var(--background);font-size:12px; }
+.workspace-main {min-width:0;}
+.workspace-topbar {min-height:76px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 35px;background:var(--card);}
+.workspace-content {max-width:1320px;margin:auto;padding:35px;}
+.eyebrow {font-size:9px;color:var(--primary);letter-spacing:.17em;font-weight:750;}
+.finance-panel {background:var(--card);border:1px solid var(--border);border-radius:16px;padding:23px;box-shadow:0 2px 6px oklch(0.2 0.03 220 / 2%);}
+.stat-card {border-top:3px solid var(--secondary);}
+.notice-icon {height:48px;width:48px;display:grid;place-items:center;background:var(--secondary);border-radius:15px;color:var(--primary);}
+.workspace-footer {padding:30px 35px;display:flex;justify-content:space-between;gap:12px;font-size:10px;color:var(--muted-foreground);}
+.finance-input {height:43px;width:100%;border:1px solid var(--input);border-radius:9px;background:var(--card);padding:9px 12px;font-size:13px;}
+.finance-label {display:grid;gap:7px;font-size:12px;font-weight:600;}
+.finance-badge {display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:650;padding:5px 9px;border-radius:6px;background:var(--secondary);color:var(--primary);}
+.finance-table {width:100%;font-size:12px;border-collapse:collapse;}
+.finance-table th {text-align:left;font-weight:600;color:var(--muted-foreground);padding:12px 10px;border-bottom:1px solid var(--border);}
+.finance-table td {padding:15px 10px;border-bottom:1px solid var(--border);}
+@media(max-width:900px){.workspace{grid-template-columns:1fr;}.workspace-sidebar{position:static;height:auto;padding:16px;border-right:0;border-bottom:1px solid var(--border);}.workspace-sidebar nav{display:flex;gap:4px;overflow-x:auto;margin-top:14px;}.workspace-nav{white-space:nowrap;padding:9px 12px;font-size:11px;}.nav-label,.sidebar-note{display:none;}.workspace-brand{font-size:16px;}.workspace-content{padding:24px 17px;}.workspace-topbar{padding:14px 17px;}.workspace-footer{padding:24px 17px;}.finance-panel{padding:19px;}}

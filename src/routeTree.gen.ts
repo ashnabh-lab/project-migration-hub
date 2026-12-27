@@ -10,10 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BillsRouteImport } from './routes/bills'
 import { Route as GoalsRouteImport } from './routes/goals'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as InvestmentsRouteImport } from './routes/investments'
+import { Route as MarketRouteImport } from './routes/market'
 import { Route as MoneyRouteImport } from './routes/money'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
@@ -21,6 +24,11 @@ import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BillsRoute = BillsRouteImport.update({
+  id: '/bills',
+  path: '/bills',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GoalsRoute = GoalsRouteImport.update({
@@ -38,9 +46,19 @@ const InvestmentsRoute = InvestmentsRouteImport.update({
   path: '/investments',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MarketRoute = MarketRouteImport.update({
+  id: '/market',
+  path: '/market',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MoneyRoute = MoneyRouteImport.update({
   id: '/money',
   path: '/money',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProfileRoute = ProfileRouteImport.update({
@@ -61,20 +79,26 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bills': typeof BillsRoute
   '/goals': typeof GoalsRoute
   '/home': typeof HomeRoute
   '/investments': typeof InvestmentsRoute
+  '/market': typeof MarketRoute
   '/money': typeof MoneyRoute
+  '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/verify': typeof VerifyRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bills': typeof BillsRoute
   '/goals': typeof GoalsRoute
   '/home': typeof HomeRoute
   '/investments': typeof InvestmentsRoute
+  '/market': typeof MarketRoute
   '/money': typeof MoneyRoute
+  '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/verify': typeof VerifyRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -82,10 +106,13 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/bills': typeof BillsRoute
   '/goals': typeof GoalsRoute
   '/home': typeof HomeRoute
   '/investments': typeof InvestmentsRoute
+  '/market': typeof MarketRoute
   '/money': typeof MoneyRoute
+  '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/verify': typeof VerifyRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -94,30 +121,39 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/bills'
     | '/goals'
     | '/home'
     | '/investments'
+    | '/market'
     | '/money'
+    | '/privacy'
     | '/profile'
     | '/verify'
     | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/bills'
     | '/goals'
     | '/home'
     | '/investments'
+    | '/market'
     | '/money'
+    | '/privacy'
     | '/profile'
     | '/verify'
     | '/api/auth/$'
   id:
     | '__root__'
     | '/'
+    | '/bills'
     | '/goals'
     | '/home'
     | '/investments'
+    | '/market'
     | '/money'
+    | '/privacy'
     | '/profile'
     | '/verify'
     | '/api/auth/$'
@@ -125,10 +161,13 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BillsRoute: typeof BillsRoute
   GoalsRoute: typeof GoalsRoute
   HomeRoute: typeof HomeRoute
   InvestmentsRoute: typeof InvestmentsRoute
+  MarketRoute: typeof MarketRoute
   MoneyRoute: typeof MoneyRoute
+  PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
   VerifyRoute: typeof VerifyRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
@@ -141,6 +180,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bills': {
+      id: '/bills'
+      path: '/bills'
+      fullPath: '/bills'
+      preLoaderRoute: typeof BillsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/goals': {
@@ -164,11 +210,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InvestmentsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/market': {
+      id: '/market'
+      path: '/market'
+      fullPath: '/market'
+      preLoaderRoute: typeof MarketRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/money': {
       id: '/money'
       path: '/money'
       fullPath: '/money'
       preLoaderRoute: typeof MoneyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/profile': {
@@ -197,10 +257,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BillsRoute: BillsRoute,
   GoalsRoute: GoalsRoute,
   HomeRoute: HomeRoute,
   InvestmentsRoute: InvestmentsRoute,
+  MarketRoute: MarketRoute,
   MoneyRoute: MoneyRoute,
+  PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,
   VerifyRoute: VerifyRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,

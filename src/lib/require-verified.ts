@@ -12,5 +12,9 @@ export const requireVerified = createMiddleware({ type: "function" })
     const { checkSecurity } = await import("./security.server");
     const { status, cur } = await checkSecurity();
     if (status !== "ok" || cur?.userId !== context.userId) throw new Error("SECOND_STEP_REQUIRED");
-    return next();
+    const { deviceClient } = await import("./device-client.server");
+    const supabase = await deviceClient(context.userId, cur.sessionKey);
+    const { logAccess } = await import("./private-fields.server");
+    await logAccess(context.userId, "verified request", "financial data");
+    return next({ context: { supabase } });
   });

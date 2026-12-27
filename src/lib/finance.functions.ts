@@ -129,7 +129,8 @@ export const listEntries = createServerFn({ method: "GET" })
       .order("created_at", { ascending: false })
       .limit(300);
     fail(res.error);
-    return res.data.map((t) => ({ ...t, amount: Number(t.amount) }));
+    const { decryptField } = await import("./private-fields.server");
+    return Promise.all(res.data.map(async (t) => ({ ...t, note: await decryptField(t.note, context.userId), amount: Number(t.amount) })));
   });
 
 const entryInput = z.object({
@@ -146,7 +147,8 @@ export const addEntry = createServerFn({ method: "POST" })
   .middleware([requireVerified])
   .inputValidator((d) => z.object({ entry: entryInput, today: date }).parse(d))
   .handler(async ({ data, context }) => {
-    const e = data.entry;
+    const { encryptField } = await import("./private-fields.server");
+    const e = { ...data.entry, note: data.entry.note ? await encryptField(data.entry.note, context.userId) : null };
     if (e.repeat) {
       const res = await context.supabase.from("recurring_entries").insert({
         kind: e.kind,
@@ -177,7 +179,8 @@ export const updateEntry = createServerFn({ method: "POST" })
   .middleware([requireVerified])
   .inputValidator((d) => z.object({ id: z.string().uuid(), entry: entryInput.omit({ repeat: true }) }).parse(d))
   .handler(async ({ data, context }) => {
-    const e = data.entry;
+    const { encryptField } = await import("./private-fields.server");
+    const e = { ...data.entry, note: data.entry.note ? await encryptField(data.entry.note, context.userId) : null };
     const res = await context.supabase
       .from("transactions")
       .update({
@@ -265,6 +268,7 @@ export const markBillPaid = createServerFn({ method: "POST" })
       .from("bills")
       .update(bill.repeats_monthly ? { due_date: addMonths(bill.due_date, 1) } : { paid: true })
       .eq("id", bill.id)
+      .eq("paid", false)
       .eq("due_date", bill.due_date)
       .select("id");
     fail(res.error);
@@ -293,13 +297,7 @@ export const addToGoal = createServerFn({ method: "POST" })
   .middleware([requireVerified])
   .inputValidator((d) => z.object({ id: z.string().uuid(), amount: money }).parse(d))
   .handler(async ({ data, context }) => {
-    const found = await context.supabase.from("goals").select("saved_amount").eq("id", data.id).maybeSingle();
-    fail(found.error);
-    if (!found.data) throw new Error("Goal not found");
-    const res = await context.supabase
-      .from("goals")
-      .update({ saved_amount: Number(found.data.saved_amount) + data.amount })
-      .eq("id", data.id);
+    const res = await context.supabase.rpc("contribute_goal", { _id: data.id, _amount: data.amount });
     fail(res.error);
     return { ok: true };
   });
@@ -332,16 +330,17 @@ export const importEntries = createServerFn({ method: "POST" })
   .middleware([requireVerified])
   .inputValidator((d) => z.object({ rows: z.array(importRow).min(1).max(500) }).parse(d))
   .handler(async ({ data, context }) => {
+    const { encryptField } = await import("./private-fields.server");
     const res = await context.supabase.from("transactions").insert(
-      data.rows.map((r) => ({
+      await Promise.all(data.rows.map(async (r) => ({
         kind: r.kind,
         amount: r.amount,
         category: r.category,
-        note: r.description || null,
+        note: r.description ? await encryptField(r.description, context.userId) : null,
         occurred_on: r.date,
         payment_mode: "bank",
         source: "import",
-      })),
+      }))),
     );
     fail(res.error);
     return { added: data.rows.length };
