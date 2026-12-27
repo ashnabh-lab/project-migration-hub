@@ -203,4 +203,6 @@
 .finance-table {width:100%;font-size:12px;border-collapse:collapse;}
 .finance-table th {text-align:left;font-weight:600;color:var(--muted-foreground);padding:12px 10px;border-bottom:1px solid var(--border);}
 .finance-table td {padding:15px 10px;border-bottom:1px solid var(--border);}
-@media(max-width:900px){.workspace{grid-template-columns:1fr;}.workspace-sidebar{position:static;height:auto;padding:16px;border-right:0;border-bottom:1px solid var(--border);}.workspace-sidebar nav{display:flex;gap:4px;overflow-x:auto;margin-top:14px;}.workspace-nav{white-space:nowrap;padding:9px 12px;font-size:11px;}.nav-label,.sidebar-note{display:none;}.workspace-brand{font-size:16px;}.workspace-content{padding:24px 17px;}.workspace-topbar{padding:14px 17px;}.workspace-footer{padding:24px 17px;}.finance-panel{padding:19px;}}
+/* Let wide content, such as a table, scroll inside its box instead of stretching the page. */
+@layer base { .workspace-content .grid > * { min-width:0; } }
+@media(max-width:900px){.workspace{grid-template-columns:minmax(0,1fr);}.workspace-sidebar{min-width:0;position:static;height:auto;padding:16px;border-right:0;border-bottom:1px solid var(--border);}.workspace-sidebar nav{display:flex;gap:4px;overflow-x:auto;margin-top:14px;}.workspace-nav{white-space:nowrap;padding:9px 12px;font-size:11px;}.nav-label,.sidebar-note{display:none;}.workspace-brand{font-size:16px;}.workspace-content{padding:24px 17px;}.workspace-topbar{padding:14px 17px;}.workspace-footer{padding:24px 17px;}.finance-panel{padding:19px;}}

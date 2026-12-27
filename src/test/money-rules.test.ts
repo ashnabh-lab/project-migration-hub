@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { formatINR, formatINRShort, savingsRate, addMonths, nextDayOfMonth } from "@/lib/format";
+import {
+  formatINR,
+  formatINRShort,
+  savingsRate,
+  addMonths,
+  nextDayOfMonth,
+  resumeDate,
+} from "@/lib/format";
 import { hotp, verifyTotp, base32Encode } from "@/lib/totp";
 import { compareWithAverage, unusualSpends, type MonthRow } from "@/lib/trends";
 import { parseStatement, parseDate, maskNumbers } from "@/lib/csv";
@@ -61,7 +68,10 @@ describe("trends", () => {
     entries,
   });
   it("does not compare without three earlier months of data", () => {
-    const r = compareWithAverage([row("2026-11-01", "food", 5000), row("2026-12-01", "food", 9000)], "2026-12-01");
+    const r = compareWithAverage(
+      [row("2026-11-01", "food", 5000), row("2026-12-01", "food", 9000)],
+      "2026-12-01",
+    );
     expect(r.enough).toBe(false);
     expect(r.monthsWithData).toBe(1);
   });
@@ -112,11 +122,24 @@ describe("bank statement import", () => {
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     expect(r.skipped).toBe(1);
-    expect(r.rows[0]).toMatchObject({ date: "2026-12-01", amount: 45000, kind: "income", category: "salary" });
+    expect(r.rows[0]).toMatchObject({
+      date: "2026-12-01",
+      amount: 45000,
+      kind: "income",
+      category: "salary",
+    });
     expect(r.rows[1]).toMatchObject({ amount: 350, kind: "expense", category: "food" });
     expect(r.rows[1]?.description).toBe("UPI-SWIGGY-••••9012");
   });
   it("never keeps full account numbers", () => {
     expect(maskNumbers("NEFT 123456789012345 RAM")).toBe("NEFT ••••2345 RAM");
+  });
+});
+
+describe("restarting a paused repeating entry", () => {
+  it("keeps the day it was first due, even when restarted in a short month", () => {
+    const entry = { next_date: "2026-12-31", due_day: 31, frequency: "monthly" };
+    expect(resumeDate("2027-02-10", entry)).toBe("2027-02-28");
+    expect(resumeDate("2027-03-10", entry)).toBe("2027-03-31");
   });
 });

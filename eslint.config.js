@@ -6,7 +6,8 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", ".output", ".vinxi", ".oj-cache"] },
+  // src/integrations/supabase is written by Lovable Cloud and replaced on regeneration.
+  { ignores: ["dist", ".output", ".vinxi", ".oj-cache", "src/integrations/supabase/**"] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],
@@ -35,6 +36,15 @@ export default tseslint.config(
       "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
       "@typescript-eslint/no-unused-vars": "off",
     },
+  },
+  // These files export helpers next to components by design.
+  {
+    files: ["src/components/ui/**/*.tsx"],
+    rules: { "react-refresh/only-export-components": "off" },
+  },
+  {
+    files: ["src/lib/i18n.tsx"],
+    rules: { "react-refresh/only-export-components": ["warn", { allowExportNames: ["useLang"] }] },
   },
   eslintPluginPrettier,
 );

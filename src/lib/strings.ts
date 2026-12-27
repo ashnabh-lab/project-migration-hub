@@ -39,7 +39,8 @@ export const en = {
   setupTitle: "Protect your account",
   setupIntro:
     "Sign-in has a second step: a 6-digit code from an authenticator app on your phone. Your money details stay safe even if someone learns your password.",
-  setupStep1: "Install an authenticator app, such as Google Authenticator or Microsoft Authenticator.",
+  setupStep1:
+    "Install an authenticator app, such as Google Authenticator or Microsoft Authenticator.",
   setupStep2: "In that app, scan this QR code — or type this key:",
   setupStep3: "Enter the 6-digit code the app shows.",
   codeLabel: "6-digit code",
@@ -59,7 +60,8 @@ export const en = {
   copied: "Copied",
   savedCheck: "I have saved these codes",
   revokedTitle: "This device was signed out",
-  revokedText: "It was signed out from another device. Sign out here and sign in again to continue.",
+  revokedText:
+    "It was signed out from another device. Sign out here and sign in again to continue.",
   signOut: "Sign out",
 
   thisMonth: "This month",
@@ -111,14 +113,16 @@ export const en = {
   amountNeeded: "Enter an amount more than 0.",
   entrySaved: "Saved",
   noBillsTitle: "No bills added",
-  noBillsText: "Add bills like electricity, rent or school fees. They show on Home before they are due.",
+  noBillsText:
+    "Add bills like electricity, rent or school fees. They show on Home before they are due.",
   billName: "Bill name",
   dueDate: "Due date",
   repeatsMonthly: "Repeats every month",
   markPaid: "Mark paid",
   billPaid: "Marked paid and added to spending",
   noRecurringTitle: "Nothing repeats yet",
-  noRecurringText: "When you add an entry, choose Repeat. It is then added by itself every week, month or year.",
+  noRecurringText:
+    "When you add an entry, choose Repeat. It is then added by itself every week, month or year.",
   nextOn: "Next: {date}",
   pause: "Pause",
   resume: "Resume",
@@ -126,7 +130,8 @@ export const en = {
   importTitle: "Import a bank statement",
   importText:
     "Download your statement as a CSV file from your bank's app or website, then choose it here. You check every row before anything is saved.",
-  importSafety: "Only the file is needed. Never share your bank password, PIN or OTP — this app will never ask.",
+  importSafety:
+    "Only the file is needed. Never share your bank password, PIN or OTP — this app will never ask.",
   chooseFile: "Choose CSV file",
   reviewTitle: "Check these entries",
   reviewHint: "Untick rows you do not want. Change the category if it is wrong.",
@@ -135,12 +140,14 @@ export const en = {
   skippedRows: "{n} rows could not be read and were left out.",
   importN: "Add {n} entries",
   imported: "{n} entries added",
-  importNoHeader: "We could not find date and amount columns in this file. Please choose a CSV statement.",
+  importNoHeader:
+    "We could not find date and amount columns in this file. Please choose a CSV statement.",
   importNoRows: "No entries were found in this file.",
   importTooMany: "Only the first 500 rows are shown. Import the rest in a second file.",
 
   goalsEmptyTitle: "What are you saving for?",
-  goalsEmptyText: "School fees, a wedding, a two-wheeler, an emergency fund — set a goal and track it.",
+  goalsEmptyText:
+    "School fees, a wedding, a two-wheeler, an emergency fund — set a goal and track it.",
   addSavings: "Add savings",
   howMuchSaved: "How much did you save? (₹)",
   byDate: "By {date}",
@@ -196,7 +203,8 @@ export const en = {
   account: "Account",
 
   secIncome: "Income",
-  secIncomeHint: "Add salary, business or farm income. Add occasional income too, like a bonus or a crop sale.",
+  secIncomeHint:
+    "Add salary, business or farm income. Add occasional income too, like a bonus or a crop sale.",
   secIncomeEmpty: "No income added yet.",
   fSource: "Source (for example: salary, shop)",
   fIncomeType: "Type",
@@ -221,7 +229,8 @@ export const en = {
   relOther: "Other",
   years: "years",
   secSavings: "Savings accounts and FDs",
-  secSavingsHint: "Only the bank name and last 4 digits. Never enter a full account number, password or PIN.",
+  secSavingsHint:
+    "Only the bank name and last 4 digits. Never enter a full account number, password or PIN.",
   secSavingsEmpty: "No accounts or FDs added yet.",
   kSavings: "Savings account",
   kFd: "Fixed deposit (FD)",
@@ -278,7 +287,8 @@ export const en = {
   aMonth: "{amount} a month",
 
   onboardingTitle: "Set up your family profile",
-  onboardingIntro: "A few short steps. Everything is saved as you go. You can change it later in Profile.",
+  onboardingIntro:
+    "A few short steps. Everything is saved as you go. You can change it later in Profile.",
   stepOf: "Step {n} of {total}",
 
   trends: "Trends",
@@ -294,7 +304,8 @@ export const en = {
   rising: "{category}: {pct}% higher than your usual {avg} a month.",
   noRising: "No category is much higher than your usual this month.",
   unusualTitle: "Unusual spends",
-  unusual: "{amount} on {category} on {date} — your usual spend here is about {usual}, based on {n} earlier entries.",
+  unusual:
+    "{amount} on {category} on {date} — your usual spend here is about {usual}, based on {n} earlier entries.",
   noUnusual: "No unusual spends this month.",
   chartsNeedData: "Charts appear once you have entries in at least 2 months. You have {n}.",
   chartBasedOn: "Based on {n} months with entries.",
@@ -424,7 +435,8 @@ export const hi: Record<TKey, string> = {
   markPaid: "भर दिया",
   billPaid: "भरा हुआ दर्ज किया और खर्च में जोड़ा",
   noRecurringTitle: "अभी कुछ दोहराता नहीं",
-  noRecurringText: "एंट्री जोड़ते समय ‘दोहराएँ’ चुनें। फिर वह हर हफ़्ते, महीने या साल अपने आप जुड़ जाएगी।",
+  noRecurringText:
+    "एंट्री जोड़ते समय ‘दोहराएँ’ चुनें। फिर वह हर हफ़्ते, महीने या साल अपने आप जुड़ जाएगी।",
   nextOn: "अगली: {date}",
   pause: "रोकें",
   resume: "फिर शुरू करें",
@@ -432,7 +444,8 @@ export const hi: Record<TKey, string> = {
   importTitle: "बैंक स्टेटमेंट इम्पोर्ट करें",
   importText:
     "अपने बैंक के ऐप या वेबसाइट से स्टेटमेंट CSV फ़ाइल में डाउनलोड करें, फिर यहाँ चुनें। सेव होने से पहले आप हर पंक्ति जाँचते हैं।",
-  importSafety: "सिर्फ़ फ़ाइल चाहिए। अपना बैंक पासवर्ड, PIN या OTP किसी को न दें — यह ऐप कभी नहीं माँगेगा।",
+  importSafety:
+    "सिर्फ़ फ़ाइल चाहिए। अपना बैंक पासवर्ड, PIN या OTP किसी को न दें — यह ऐप कभी नहीं माँगेगा।",
   chooseFile: "CSV फ़ाइल चुनें",
   reviewTitle: "इन एंट्री को जाँचें",
   reviewHint: "जो पंक्तियाँ नहीं चाहिए उनका निशान हटाएँ। श्रेणी गलत हो तो बदलें।",
@@ -502,7 +515,8 @@ export const hi: Record<TKey, string> = {
   account: "खाता",
 
   secIncome: "कमाई",
-  secIncomeHint: "वेतन, व्यापार या खेती की कमाई जोड़ें। कभी-कभी होने वाली कमाई भी, जैसे बोनस या फ़सल की बिक्री।",
+  secIncomeHint:
+    "वेतन, व्यापार या खेती की कमाई जोड़ें। कभी-कभी होने वाली कमाई भी, जैसे बोनस या फ़सल की बिक्री।",
   secIncomeEmpty: "अभी कोई कमाई नहीं जोड़ी।",
   fSource: "स्रोत (जैसे: वेतन, दुकान)",
   fIncomeType: "प्रकार",
@@ -600,7 +614,8 @@ export const hi: Record<TKey, string> = {
   rising: "{category}: आपके आम {avg} महीने से {pct}% ज़्यादा।",
   noRising: "इस महीने कोई श्रेणी आपके आम खर्च से बहुत ज़्यादा नहीं है।",
   unusualTitle: "असामान्य खर्च",
-  unusual: "{date} को {category} पर {amount} — यहाँ आपका आम खर्च लगभग {usual} है, {n} पुरानी एंट्री के आधार पर।",
+  unusual:
+    "{date} को {category} पर {amount} — यहाँ आपका आम खर्च लगभग {usual} है, {n} पुरानी एंट्री के आधार पर।",
   noUnusual: "इस महीने कोई असामान्य खर्च नहीं।",
   chartsNeedData: "कम से कम 2 महीनों की एंट्री होने पर चार्ट दिखेंगे। अभी {n} हैं।",
   chartBasedOn: "{n} महीनों की एंट्री के आधार पर।",

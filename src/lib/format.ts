@@ -38,12 +38,19 @@ export function monthStart(iso: string): string {
   return `${iso.slice(0, 7)}-01`;
 }
 
-/** Add whole months to a YYYY-MM-DD date, keeping the day where the month allows it. */
-export function addMonths(iso: string, months: number): string {
+export function dayOfMonth(iso: string): number {
+  return Number(iso.slice(8, 10));
+}
+
+/**
+ * Add whole months to a YYYY-MM-DD date. The result falls on `dueDay` (by default the date's own
+ * day), or on the month's last day when the month is shorter.
+ */
+export function addMonths(iso: string, months: number, dueDay?: number): string {
   const [y = 1970, m = 1, d = 1] = iso.split("-").map(Number);
   const first = new Date(Date.UTC(y, m - 1 + months, 1));
   const last = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
-  first.setUTCDate(Math.min(d, last));
+  first.setUTCDate(Math.min(dueDay ?? d, last));
   return first.toISOString().slice(0, 10);
 }
 
@@ -52,16 +59,36 @@ export function addDays(iso: string, days: number): string {
   return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
 }
 
-export function nextOccurrence(iso: string, frequency: "weekly" | "monthly" | "yearly"): string {
-  if (frequency === "weekly") return addDays(iso, 7);
-  if (frequency === "yearly") return addMonths(iso, 12);
-  return addMonths(iso, 1);
+/** A monthly bill's next date, counted from the day it was first due so short months don't move it. */
+export function nextMonthlyDue(dueDate: string, dueDay: number | null) {
+  const day = dueDay ?? dayOfMonth(dueDate);
+  return { due_date: addMonths(dueDate, 1, day), due_day: day };
+}
+
+/**
+ * Where a paused repeating entry picks up: its usual day, today or later. Dates missed while paused
+ * are skipped. Weekly entries start again today.
+ */
+export function resumeDate(
+  today: string,
+  entry: { next_date: string; due_day: number | null; frequency: string },
+): string {
+  if (entry.next_date >= today) return entry.next_date;
+  if (entry.frequency === "weekly") return today;
+  const day = entry.due_day ?? dayOfMonth(entry.next_date);
+  if (entry.frequency === "monthly") return nextDayOfMonth(today, day);
+  const inYear = (year: number) => addMonths(`${year}-${entry.next_date.slice(5, 7)}-01`, 0, day);
+  const year = Number(today.slice(0, 4));
+  return inYear(year) >= today ? inYear(year) : inYear(year + 1);
 }
 
 /** The next date on or after `today` that falls on `day` of the month. */
 export function nextDayOfMonth(today: string, day: number): string {
   const base = `${today.slice(0, 7)}-01`;
-  const thisMonth = addMonths(`${today.slice(0, 7)}-${String(Math.min(day, 28)).padStart(2, "0")}`, 0);
+  const thisMonth = addMonths(
+    `${today.slice(0, 7)}-${String(Math.min(day, 28)).padStart(2, "0")}`,
+    0,
+  );
   const clamp = (start: string) => {
     const end = addDays(addMonths(start, 1), -1);
     const lastDay = Number(end.slice(8, 10));

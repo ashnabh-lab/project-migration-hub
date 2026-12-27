@@ -62,7 +62,11 @@ export function compareWithAverage(rows: MonthRow[], current: string) {
   const expense = rows.filter((r) => r.kind === "expense");
   const monthsWithData = previous.filter((m) => expense.some((r) => r.month === m)).length;
   const categories = [
-    ...new Set(expense.filter((r) => r.month === current || previous.includes(r.month)).map((r) => r.category)),
+    ...new Set(
+      expense
+        .filter((r) => r.month === current || previous.includes(r.month))
+        .map((r) => r.category),
+    ),
   ];
   const items: CategoryCompare[] = categories
     .map((category) => {
@@ -79,14 +83,24 @@ export function compareWithAverage(rows: MonthRow[], current: string) {
         current: cur,
         average: avg,
         changePct,
-        rising: monthsWithData === 3 && changePct !== null && changePct >= RISING_PCT && cur - avg >= MIN_DIFFERENCE,
+        rising:
+          monthsWithData === 3 &&
+          changePct !== null &&
+          changePct >= RISING_PCT &&
+          cur - avg >= MIN_DIFFERENCE,
       };
     })
     .sort((a, b) => b.current - a.current);
   return { enough: monthsWithData === 3, monthsWithData, previous, items };
 }
 
-export type Entry = { id: string; amount: number; category: string; occurred_on: string; note: string | null };
+export type Entry = {
+  id: string;
+  amount: number;
+  category: string;
+  occurred_on: string;
+  note: string | null;
+};
 export const MIN_ENTRIES_FOR_UNUSUAL = 5;
 
 /**

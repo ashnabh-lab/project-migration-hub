@@ -1,4 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 
 import type { Lang } from "./format";
 import { en, hi, type TKey } from "./strings";
@@ -8,11 +16,7 @@ export type T = (key: TKey, vars?: Record<string, string | number>) => string;
 
 const LangContext = createContext<{ lang: Lang; setLang: (l: Lang) => void; t: T } | null>(null);
 
-export function parseLangCookie(cookie: string | null | undefined): Lang {
-  return /(?:^|;\s*)lang=hi(?:;|$)/.test(cookie ?? "") ? "hi" : "en";
-}
-
-export function translate(lang: Lang, key: TKey, vars?: Record<string, string | number>): string {
+function translate(lang: Lang, key: TKey, vars?: Record<string, string | number>): string {
   let text: string = (lang === "hi" ? hi : en)[key];
   if (vars) for (const [k, v] of Object.entries(vars)) text = text.replaceAll(`{${k}}`, String(v));
   return text;

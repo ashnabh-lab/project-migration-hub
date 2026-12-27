@@ -54,6 +54,7 @@ export type Database = {
           bill_type: string
           created_at: string
           due_date: string
+          due_day: number | null
           id: string
           name: string
           paid: boolean
@@ -67,6 +68,7 @@ export type Database = {
           bill_type?: string
           created_at?: string
           due_date: string
+          due_day?: number | null
           id?: string
           name: string
           paid?: boolean
@@ -79,6 +81,7 @@ export type Database = {
           bill_type?: string
           created_at?: string
           due_date?: string
+          due_day?: number | null
           id?: string
           name?: string
           paid?: boolean
@@ -615,6 +618,7 @@ export type Database = {
           amount: number
           category: string
           created_at: string
+          due_day: number | null
           frequency: string
           id: string
           kind: string
@@ -629,6 +633,7 @@ export type Database = {
           amount: number
           category: string
           created_at?: string
+          due_day?: number | null
           frequency?: string
           id?: string
           kind: string
@@ -642,6 +647,7 @@ export type Database = {
           amount?: number
           category?: string
           created_at?: string
+          due_day?: number | null
           frequency?: string
           id?: string
           kind?: string
@@ -816,6 +822,10 @@ export type Database = {
           month: string
           total: number
         }[]
+      }
+      next_month_date: {
+        Args: { _day: number; _from: string; _months: number }
+        Returns: string
       }
       set_data_consent: {
         Args: { _granted: boolean; _purpose: string; _type: string }

@@ -43,6 +43,13 @@
       "when": 1798361346219,
       "tag": "0005_bind_finance_to_verified_device",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798365984605,
+      "tag": "0006_remember_original_due_day",
+      "breakpoints": true
     }
   ]
 }

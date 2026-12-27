@@ -5,7 +5,13 @@ import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -15,7 +21,10 @@ export function LangToggle({ className }: { className?: string }) {
   return (
     <Button
       variant="outline"
-      className={cn("h-11 rounded-full border-input bg-card px-4 text-base font-semibold", className)}
+      className={cn(
+        "h-11 rounded-full border-input bg-card px-4 text-base font-semibold",
+        className,
+      )}
       onClick={() => setLang(lang === "en" ? "hi" : "en")}
       aria-label={lang === "en" ? "हिंदी में बदलें" : "Switch to English"}
     >
@@ -34,7 +43,11 @@ export function PageHeader({ title, action }: { title: string; action?: ReactNod
 }
 
 export function Panel({ className, children }: { className?: string; children: ReactNode }) {
-  return <section className={cn("rounded-2xl border bg-card p-4 shadow-card", className)}>{children}</section>;
+  return (
+    <section className={cn("rounded-2xl border bg-card p-4 shadow-card", className)}>
+      {children}
+    </section>
+  );
 }
 
 export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
@@ -69,7 +82,15 @@ export function EmptyState({
   );
 }
 
-export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
+export function Field({
+  label,
+  hint,
+  children,
+}: {
+  label: string;
+  hint?: string;
+  children: ReactNode;
+}) {
   return (
     <div className="grid gap-1.5">
       <Label className="text-base font-semibold">{label}</Label>
@@ -80,7 +101,12 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
 }
 
 export function BigInput({ className, ...props }: React.ComponentProps<typeof Input>) {
-  return <Input className={cn("h-12 rounded-xl bg-card px-4 text-lg md:text-lg", className)} {...props} />;
+  return (
+    <Input
+      className={cn("h-12 rounded-xl bg-card px-4 text-lg md:text-lg", className)}
+      {...props}
+    />
+  );
 }
 
 export type ChipOption = { value: string; label: string; icon?: string };
@@ -138,10 +164,15 @@ export function FormSheet({
 }) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="bottom" className="mx-auto max-h-[92dvh] max-w-lg overflow-y-auto rounded-t-3xl px-4 pb-6">
+      <SheetContent
+        side="bottom"
+        className="mx-auto max-h-[92dvh] max-w-lg overflow-y-auto rounded-t-3xl px-4 pb-6"
+      >
         <SheetHeader className="text-left">
           <SheetTitle className="text-xl">{title}</SheetTitle>
-          <SheetDescription className={description ? "text-base" : "sr-only"}>{description ?? title}</SheetDescription>
+          <SheetDescription className={description ? "text-base" : "sr-only"}>
+            {description ?? title}
+          </SheetDescription>
         </SheetHeader>
         <div className="mt-4 grid gap-4">{children}</div>
       </SheetContent>
@@ -149,7 +180,7 @@ export function FormSheet({
   );
 }
 
-export function isSecondStepError(error: unknown): boolean {
+function isSecondStepError(error: unknown): boolean {
   return error instanceof Error && error.message.includes("SECOND_STEP_REQUIRED");
 }
 
@@ -196,7 +227,13 @@ export function Load<TData>({
   );
 }
 
-export function ProgressBar({ value, tone = "primary" }: { value: number; tone?: "primary" | "success" }) {
+export function ProgressBar({
+  value,
+  tone = "primary",
+}: {
+  value: number;
+  tone?: "primary" | "success";
+}) {
   const pct = Math.max(0, Math.min(100, Math.round(value)));
   return (
     <div

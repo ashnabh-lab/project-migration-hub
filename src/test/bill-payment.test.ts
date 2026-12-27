@@ -4,7 +4,7 @@ vi.mock("@tanstack/react-start", () => ({
   createServerFn: () => {
     const chain = {
       middleware: () => chain,
-      inputValidator: () => chain,
+      validator: () => chain,
       handler: (handler: unknown) => handler,
     };
     return chain;
@@ -51,6 +51,32 @@ function fakeClient(bill: Row) {
   return { client, expenses };
 }
 
+const pay = markBillPaid as unknown as (args: unknown) => Promise<unknown>;
+
+describe("a monthly bill due on the 31st", () => {
+  it("moves to the end of February and comes back to the 31st in March", async () => {
+    const bill = {
+      id: "bill-2",
+      name: "Rent",
+      amount: 500,
+      due_date: "2027-01-31",
+      due_day: 31,
+      repeats_monthly: true,
+      paid: false,
+    };
+    const { client } = fakeClient(bill);
+    const request = {
+      data: { id: "bill-2", today: "2027-01-31", addExpense: false },
+      context: { supabase: client },
+    };
+
+    await pay(request);
+    expect(bill.due_date).toBe("2027-02-28");
+    await pay(request);
+    expect(bill.due_date).toBe("2027-03-31");
+  });
+});
+
 describe("paying a one-off bill", () => {
   it("adds only one expense when the same payment is sent again", async () => {
     const { client, expenses } = fakeClient({
@@ -61,8 +87,10 @@ describe("paying a one-off bill", () => {
       repeats_monthly: false,
       paid: false,
     });
-    const pay = markBillPaid as unknown as (args: unknown) => Promise<unknown>;
-    const request = { data: { id: "bill-1", today: "2026-12-27", addExpense: true }, context: { supabase: client } };
+    const request = {
+      data: { id: "bill-1", today: "2026-12-27", addExpense: true },
+      context: { supabase: client },
+    };
 
     await pay(request);
     await pay(request);

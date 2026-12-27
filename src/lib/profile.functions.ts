@@ -60,7 +60,7 @@ export const getOnboardingStatus = createServerFn({ method: "GET" })
 
 export const saveProfile = createServerFn({ method: "POST" })
   .middleware([requireVerified])
-  .inputValidator((d) =>
+  .validator((d) =>
     z
       .object({
         riskComfort: z.enum(["low", "medium", "high"]).optional(),
@@ -86,15 +86,23 @@ export const saveProfile = createServerFn({ method: "POST" })
 
 export const saveItem = createServerFn({ method: "POST" })
   .middleware([requireVerified])
-  .inputValidator((d) =>
-    z.object({ table, id: z.string().uuid().nullable(), values: z.record(z.string(), z.unknown()) }).parse(d),
+  .validator((d) =>
+    z
+      .object({
+        table,
+        id: z.string().uuid().nullable(),
+        values: z.record(z.string(), z.unknown()),
+      })
+      .parse(d),
   )
   .handler(async ({ data, context }) => {
     const values = TABLE_SCHEMAS[data.table].parse(data.values);
     // The table name comes from the fixed list above; the fields from its schema.
     const from = context.supabase.from(data.table) as unknown as {
       insert: (v: object) => PromiseLike<{ error: { message: string } | null }>;
-      update: (v: object) => { eq: (c: string, v: string) => PromiseLike<{ error: { message: string } | null }> };
+      update: (v: object) => {
+        eq: (c: string, v: string) => PromiseLike<{ error: { message: string } | null }>;
+      };
     };
     const res = data.id ? await from.update(values).eq("id", data.id) : await from.insert(values);
     fail(res.error);
@@ -103,7 +111,7 @@ export const saveItem = createServerFn({ method: "POST" })
 
 export const deleteItem = createServerFn({ method: "POST" })
   .middleware([requireVerified])
-  .inputValidator((d) => z.object({ table, id: z.string().uuid() }).parse(d))
+  .validator((d) => z.object({ table, id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     fail((await context.supabase.from(data.table).delete().eq("id", data.id)).error);
     return { ok: true };

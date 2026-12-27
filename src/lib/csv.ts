@@ -77,10 +77,22 @@ export function parseAmount(raw: string): number {
 const RULES: Array<[RegExp, string, Kind]> = [
   [/salary|sal cr|payroll|wages/i, "salary", "income"],
   [/interest|int\.? ?pd|int cr/i, "interest", "income"],
-  [/swiggy|zomato|grocery|kirana|bigbasket|blinkit|zepto|dmart|restaurant|dairy|milk|sweets/i, "food", "expense"],
+  [
+    /swiggy|zomato|grocery|kirana|bigbasket|blinkit|zepto|dmart|restaurant|dairy|milk|sweets/i,
+    "food",
+    "expense",
+  ],
   [/rent|maintenance|society/i, "rent", "expense"],
-  [/electric|bijli|discom|recharge|airtel|jio|vodafone|bsnl|dth|gas|lpg|water|broadband|bill/i, "bills", "expense"],
-  [/petrol|fuel|hpcl|bpcl|iocl|indian oil|uber|ola|rapido|irctc|railway|bus|metro|fastag/i, "transport", "expense"],
+  [
+    /electric|bijli|discom|recharge|airtel|jio|vodafone|bsnl|dth|gas|lpg|water|broadband|bill/i,
+    "bills",
+    "expense",
+  ],
+  [
+    /petrol|fuel|hpcl|bpcl|iocl|indian oil|uber|ola|rapido|irctc|railway|bus|metro|fastag/i,
+    "transport",
+    "expense",
+  ],
   [/school|college|tuition|fees|coaching|books/i, "education", "expense"],
   [/hospital|pharma|medical|chemist|clinic|doctor|diagnostic|apollo/i, "health", "expense"],
   [/emi|loan|nach|ach d/i, "emi", "expense"],
@@ -109,8 +121,7 @@ function findColumn(header: string[], patterns: RegExp[]): number {
 }
 
 export type StatementResult =
-  | { ok: true; rows: ParsedRow[]; skipped: number }
-  | { ok: false; reason: "no_header" | "no_rows" };
+  { ok: true; rows: ParsedRow[]; skipped: number } | { ok: false; reason: "no_header" | "no_rows" };
 
 export function parseStatement(text: string): StatementResult {
   const table = parseCsv(text);
@@ -147,7 +158,11 @@ export function parseStatement(text: string): StatementResult {
       const value = parseAmount(rawAmount);
       const type = (typeCol >= 0 ? (cells[typeCol] ?? "") : rawAmount).toLowerCase();
       amount = Math.abs(value);
-      kind = /cr|credit|deposit/.test(type) ? "income" : value < 0 || /dr|debit/.test(type) ? "expense" : "expense";
+      kind = /cr|credit|deposit/.test(type)
+        ? "income"
+        : value < 0 || /dr|debit/.test(type)
+          ? "expense"
+          : "expense";
     }
     if (!date || amount <= 0) {
       skipped++;

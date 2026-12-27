@@ -37,7 +37,11 @@ function fromB64(text: string): Uint8Array {
 
 async function encrypt(text: string): Promise<string> {
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await aesKey(), enc.encode(text));
+  const data = await crypto.subtle.encrypt(
+    { name: "AES-GCM", iv },
+    await aesKey(),
+    enc.encode(text),
+  );
   return `${toB64(iv)}.${toB64(new Uint8Array(data))}`;
 }
 
@@ -87,7 +91,9 @@ async function sessionRow(cur: Current) {
 }
 
 /** The single check every private page and server function relies on. */
-export async function checkSecurity(touch = true): Promise<{ status: SecurityStatus; cur: Current | null }> {
+export async function checkSecurity(
+  touch = true,
+): Promise<{ status: SecurityStatus; cur: Current | null }> {
   const cur = await currentSession();
   if (!cur) return { status: "signed_out", cur: null };
   const row = await sessionRow(cur);
@@ -146,7 +152,10 @@ async function issueRecoveryCodes(userId: string): Promise<string[]> {
   const del = await supabaseAdmin.from("mfa_recovery_codes").delete().eq("user_id", userId);
   if (del.error) throw new Error(del.error.message);
   const rows = await Promise.all(
-    codes.map(async (c) => ({ user_id: userId, code_hash: await sha256Hex(`${userId}:${normalize(c)}`) })),
+    codes.map(async (c) => ({
+      user_id: userId,
+      code_hash: await sha256Hex(`${userId}:${normalize(c)}`),
+    })),
   );
   const ins = await supabaseAdmin.from("mfa_recovery_codes").insert(rows);
   if (ins.error) throw new Error(ins.error.message);
@@ -178,8 +187,7 @@ export async function startSetup() {
 }
 
 export type VerifyResult =
-  | { ok: true; recoveryCodes: string[] | null }
-  | { ok: false; reason: "wrong" | "locked" };
+  { ok: true; recoveryCodes: string[] | null } | { ok: false; reason: "wrong" | "locked" };
 
 /** Checks a 6-digit authenticator code or a recovery code. Confirms setup on the first success. */
 export async function verifyCode(input: string): Promise<VerifyResult> {
@@ -188,7 +196,11 @@ export async function verifyCode(input: string): Promise<VerifyResult> {
   const row = await sessionRow(cur);
   if (row.revoked_at) throw new Error("This device was signed out");
 
-  const res = await supabaseAdmin.from("mfa_factors").select("*").eq("user_id", cur.userId).maybeSingle();
+  const res = await supabaseAdmin
+    .from("mfa_factors")
+    .select("*")
+    .eq("user_id", cur.userId)
+    .maybeSingle();
   if (res.error) throw new Error(res.error.message);
   const factor = res.data;
   if (!factor) return { ok: false, reason: "wrong" };
@@ -269,7 +281,10 @@ export async function removeAuthenticator() {
   const cur = await requireOk();
   await supabaseAdmin.from("mfa_recovery_codes").delete().eq("user_id", cur.userId);
   await supabaseAdmin.from("mfa_factors").delete().eq("user_id", cur.userId);
-  await supabaseAdmin.from("app_sessions").update({ mfa_verified_at: null }).eq("user_id", cur.userId);
+  await supabaseAdmin
+    .from("app_sessions")
+    .update({ mfa_verified_at: null })
+    .eq("user_id", cur.userId);
 }
 
 export async function sessions() {

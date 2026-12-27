@@ -20,7 +20,7 @@ export const getSecurityState = createServerFn({ method: "GET" }).handler(async 
 export const startTotpSetup = createServerFn({ method: "POST" }).handler(async () => startSetup());
 
 export const submitSecondStep = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ code: z.string().min(6).max(20) }).parse(d))
+  .validator((d) => z.object({ code: z.string().min(6).max(20) }).parse(d))
   .handler(async ({ data }) => verifyCode(data.code));
 
 export const regenerateRecoveryCodes = createServerFn({ method: "POST" }).handler(async () => ({
@@ -33,7 +33,7 @@ export const getSecurityOverview = createServerFn({ method: "GET" }).handler(asy
 }));
 
 export const signOutDevice = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ id: z.string().uuid() }).parse(d))
+  .validator((d) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data }) => {
     await revokeSession(data.id);
     return { ok: true };

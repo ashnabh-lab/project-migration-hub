@@ -52,9 +52,15 @@ export function ItemForm({
   };
 
   return (
-    <FormSheet open={open} onOpenChange={onOpenChange} title={t(section.title)} description={t(section.hint)}>
+    <FormSheet
+      open={open}
+      onOpenChange={onOpenChange}
+      title={t(section.title)}
+      description={t(section.hint)}
+    >
       {section.fields.map((f) => {
-        const label = f.required || f.type === "choice" ? t(f.label) : `${t(f.label)} (${t("optional")})`;
+        const label =
+          f.required || f.type === "choice" ? t(f.label) : `${t(f.label)} (${t("optional")})`;
         const value = form[f.name] ?? "";
         if (f.type === "choice") {
           return (
@@ -71,12 +77,15 @@ export function ItemForm({
             </Field>
           );
         }
-        const numeric = f.type === "money" || f.type === "percent" || f.type === "day" || f.type === "last4";
+        const numeric =
+          f.type === "money" || f.type === "percent" || f.type === "day" || f.type === "last4";
         return (
           <Field key={f.name} label={label}>
             <BigInput
               type={f.type === "date" ? "date" : "text"}
-              inputMode={f.type === "last4" || f.type === "day" ? "numeric" : numeric ? "decimal" : "text"}
+              inputMode={
+                f.type === "last4" || f.type === "day" ? "numeric" : numeric ? "decimal" : "text"
+              }
               maxLength={f.type === "last4" ? 4 : f.type === "day" ? 2 : 80}
               value={value}
               onChange={(e) =>
@@ -179,7 +188,12 @@ export function ItemSection({
         </ul>
       )}
       {del.isError && <ErrorNote error={del.error} />}
-      <Button variant="outline" size="touch" className="border-2 border-primary text-primary" onClick={() => openForm(null)}>
+      <Button
+        variant="outline"
+        size="touch"
+        className="border-2 border-primary text-primary"
+        onClick={() => openForm(null)}
+      >
         <Plus /> {t("add")}
       </Button>
       <ItemForm key={formKey} table={table} row={editing} open={open} onOpenChange={setOpen} />

@@ -33,8 +33,10 @@ const RELATIONS: Array<[string, TKey]> = [
   ["other", "relOther"],
 ];
 
-const num = (v: string | number | null | undefined) => (v === null || v === undefined || v === "" ? null : Number(v));
-const str = (v: string | number | null | undefined) => (v === null || v === undefined ? "" : String(v));
+const num = (v: string | number | null | undefined) =>
+  v === null || v === undefined || v === "" ? null : Number(v);
+const str = (v: string | number | null | undefined) =>
+  v === null || v === undefined ? "" : String(v);
 const join = (parts: Array<string | null | false>) => parts.filter(Boolean).join(" · ");
 
 function optionLabel(field: FieldDef | undefined, value: string, t: T): string {
@@ -132,7 +134,9 @@ export const SECTIONS: Record<ProfileTable, Section> = {
       join([
         formatINRShort(num(r["balance"]) ?? 0, lang),
         num(r["interest_rate"]) !== null && `${num(r["interest_rate"])}%`,
-        r["maturity_date"] ? t("matures", { date: formatDate(str(r["maturity_date"]), lang) }) : null,
+        r["maturity_date"]
+          ? t("matures", { date: formatDate(str(r["maturity_date"]), lang) })
+          : null,
       ]),
   },
   loans: {
@@ -152,7 +156,8 @@ export const SECTIONS: Record<ProfileTable, Section> = {
     secondary: (r, t, lang) =>
       join([
         formatINRShort(num(r["outstanding"]) ?? 0, lang),
-        num(r["emi_amount"]) !== null && t("emi", { amount: formatINRShort(num(r["emi_amount"]) ?? 0, lang) }),
+        num(r["emi_amount"]) !== null &&
+          t("emi", { amount: formatINRShort(num(r["emi_amount"]) ?? 0, lang) }),
       ]),
   },
   insurance_policies: {
@@ -181,8 +186,10 @@ export const SECTIONS: Record<ProfileTable, Section> = {
       `${str(r["provider"])} — ${optionLabel(SECTIONS.insurance_policies.fields[0], str(r["kind"]), t)}`,
     secondary: (r, t, lang) =>
       join([
-        num(r["cover_amount"]) !== null && t("cover", { amount: formatINRShort(num(r["cover_amount"]) ?? 0, lang) }),
-        num(r["premium"]) !== null && t("aYear", { amount: formatINRShort(num(r["premium"]) ?? 0, lang) }),
+        num(r["cover_amount"]) !== null &&
+          t("cover", { amount: formatINRShort(num(r["cover_amount"]) ?? 0, lang) }),
+        num(r["premium"]) !== null &&
+          t("aYear", { amount: formatINRShort(num(r["premium"]) ?? 0, lang) }),
         r["renewal_date"] ? t("renews", { date: formatDate(str(r["renewal_date"]), lang) }) : null,
       ]),
   },
@@ -230,14 +237,21 @@ export function toValues(
     if (f.required && raw === "") return { problem: t("fieldNeeded", { field: t(f.label) }) };
     if (f.type === "money" || f.type === "percent" || f.type === "day") {
       const n = raw === "" ? null : Number(raw);
-      if (n !== null && !Number.isFinite(n)) return { problem: t("fieldNeeded", { field: t(f.label) }) };
-      if (f.required && !(n !== null && n > 0) && f.name !== "balance" && f.name !== "outstanding") {
+      if (n !== null && !Number.isFinite(n))
+        return { problem: t("fieldNeeded", { field: t(f.label) }) };
+      if (
+        f.required &&
+        !(n !== null && n > 0) &&
+        f.name !== "balance" &&
+        f.name !== "outstanding"
+      ) {
         return { problem: t("fieldNeeded", { field: t(f.label) }) };
       }
       if (f.type === "day" && n !== null && (n < 1 || n > 31 || !Number.isInteger(n))) {
         return { problem: t("fieldNeeded", { field: t(f.label) }) };
       }
-      values[f.name] = f.name === "saved_amount" ? (n ?? 0) : n !== null && n <= 0 && !f.required ? null : n;
+      values[f.name] =
+        f.name === "saved_amount" ? (n ?? 0) : n !== null && n <= 0 && !f.required ? null : n;
     } else if (f.type === "last4") {
       if (raw !== "" && !/^\d{4}$/.test(raw)) return { problem: t("last4Invalid") };
       values[f.name] = raw === "" ? null : raw;

@@ -83,7 +83,10 @@ export function EntrySheet({
       if (editing) return update({ data: { id: editing.id, entry } });
       return add({
         data: {
-          entry: { ...entry, repeat: repeat === "none" ? null : (repeat as "weekly" | "monthly" | "yearly") },
+          entry: {
+            ...entry,
+            repeat: repeat === "none" ? null : (repeat as "weekly" | "monthly" | "yearly"),
+          },
           today: todayISO(),
         },
       });
@@ -112,7 +115,11 @@ export function EntrySheet({
   };
 
   return (
-    <FormSheet open={open} onOpenChange={onOpenChange} title={editing ? t("editEntry") : t("newEntry")}>
+    <FormSheet
+      open={open}
+      onOpenChange={onOpenChange}
+      title={editing ? t("editEntry") : t("newEntry")}
+    >
       <Chips
         label={t("category")}
         value={kind}
@@ -149,7 +156,12 @@ export function EntrySheet({
       {more ? (
         <>
           <Field label={t("date")}>
-            <BigInput type="date" value={date} max={todayISO()} onChange={(e) => setDate(e.target.value || todayISO())} />
+            <BigInput
+              type="date"
+              value={date}
+              max={todayISO()}
+              onChange={(e) => setDate(e.target.value || todayISO())}
+            />
           </Field>
           <Field label={t("paidBy")}>
             <Chips
@@ -179,7 +191,12 @@ export function EntrySheet({
           )}
         </>
       ) : (
-        <Button variant="ghost" size="touch" className="justify-start px-2 text-primary underline" onClick={() => setMore(true)}>
+        <Button
+          variant="ghost"
+          size="touch"
+          className="justify-start px-2 text-primary underline"
+          onClick={() => setMore(true)}
+        >
           {t("moreDetails")}
         </Button>
       )}

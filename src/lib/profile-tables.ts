@@ -1,6 +1,9 @@
 import { z } from "zod";
 
-const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable();
+const date = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/)
+  .nullable();
 const money = z.number().min(0).max(1e12);
 const moneyPos = z.number().positive().max(1e12);
 const rate = z.number().min(0).max(100).nullable();
@@ -19,7 +22,10 @@ export const TABLE_SCHEMAS = {
     kind: z.enum(["savings", "fd"]),
     bank_name: text,
     // Last 4 digits only — never a full account number.
-    last4: z.string().regex(/^\d{4}$/).nullable(),
+    last4: z
+      .string()
+      .regex(/^\d{4}$/)
+      .nullable(),
     balance: money,
     interest_rate: rate,
     maturity_date: date,

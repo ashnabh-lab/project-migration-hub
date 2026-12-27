@@ -28,7 +28,9 @@ export function IdleWatcher() {
       const now = Date.now();
       if (now - last.current >= IDLE_MS) {
         leaving.current = true;
-        const result = await lovable.auth.signOut({ callbackURL: "/" }).catch(() => ({ error: true }));
+        const result = await lovable.auth
+          .signOut({ callbackURL: "/" })
+          .catch(() => ({ error: true }));
         // If the browser blocks the sign-out window, the code screen still locks the app.
         if (result && "error" in result && result.error) void router.navigate({ to: "/verify" });
         else void router.invalidate();

@@ -2,7 +2,15 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 import { applyRecurring } from "./finance.server";
-import { addDays, addMonths, monthStart, nextDayOfMonth } from "./format";
+import {
+  addDays,
+  addMonths,
+  dayOfMonth,
+  monthStart,
+  nextDayOfMonth,
+  nextMonthlyDue,
+  resumeDate,
+} from "./format";
 import { requireVerified } from "./require-verified";
 import type { MonthRow } from "./trends";
 
@@ -15,7 +23,9 @@ function fail(error: { message: string } | null): asserts error is null {
   if (error) throw new Error(error.message);
 }
 
-function toRows(data: Array<{ month: string; kind: string; category: string; total: number; entries: number }>): MonthRow[] {
+function toRows(
+  data: Array<{ month: string; kind: string; category: string; total: number; entries: number }>,
+): MonthRow[] {
   return data.map((r) => ({
     month: r.month,
     kind: r.kind === "income" ? "income" : "expense",
@@ -35,14 +45,20 @@ export type Upcoming = {
 
 export const getHome = createServerFn({ method: "GET" })
   .middleware([requireVerified])
-  .inputValidator((d) => z.object({ today: date }).parse(d))
+  .validator((d) => z.object({ today: date }).parse(d))
   .handler(async ({ data, context }) => {
     const { supabase } = context;
     await applyRecurring(supabase, data.today);
     const horizon = addDays(data.today, 30);
     const [totals, bills, loans, policies, goals, savings, incomes] = await Promise.all([
       supabase.rpc("monthly_totals", { from_date: monthStart(data.today) }),
-      supabase.from("bills").select("*").eq("paid", false).lte("due_date", horizon).order("due_date").limit(10),
+      supabase
+        .from("bills")
+        .select("*")
+        .eq("paid", false)
+        .lte("due_date", horizon)
+        .order("due_date")
+        .limit(10),
       supabase.from("loans").select("id, name, emi_amount, emi_day").not("emi_day", "is", null),
       supabase
         .from("insurance_policies")
@@ -96,7 +112,14 @@ export const getHome = createServerFn({ method: "GET" })
 
     const expectedMonthlyIncome = incomes.data.reduce((sum, s) => {
       if (s.kind !== "regular") return sum;
-      return sum + (s.frequency === "yearly" ? Number(s.amount) / 12 : s.frequency === "monthly" ? Number(s.amount) : 0);
+      return (
+        sum +
+        (s.frequency === "yearly"
+          ? Number(s.amount) / 12
+          : s.frequency === "monthly"
+            ? Number(s.amount)
+            : 0)
+      );
     }, 0);
 
     return {
@@ -117,7 +140,7 @@ export const getHome = createServerFn({ method: "GET" })
 
 export const listEntries = createServerFn({ method: "GET" })
   .middleware([requireVerified])
-  .inputValidator((d) => z.object({ month: date, today: date }).parse(d))
+  .validator((d) => z.object({ month: date, today: date }).parse(d))
   .handler(async ({ data, context }) => {
     await applyRecurring(context.supabase, data.today);
     const res = await context.supabase
@@ -130,7 +153,13 @@ export const listEntries = createServerFn({ method: "GET" })
       .limit(300);
     fail(res.error);
     const { decryptField } = await import("./private-fields.server");
-    return Promise.all(res.data.map(async (t) => ({ ...t, note: await decryptField(t.note, context.userId), amount: Number(t.amount) })));
+    return Promise.all(
+      res.data.map(async (t) => ({
+        ...t,
+        note: await decryptField(t.note, context.userId),
+        amount: Number(t.amount),
+      })),
+    );
   });
 
 const entryInput = z.object({
@@ -145,10 +174,13 @@ const entryInput = z.object({
 
 export const addEntry = createServerFn({ method: "POST" })
   .middleware([requireVerified])
-  .inputValidator((d) => z.object({ entry: entryInput, today: date }).parse(d))
+  .validator((d) => z.object({ entry: entryInput, today: date }).parse(d))
   .handler(async ({ data, context }) => {
     const { encryptField } = await import("./private-fields.server");
-    const e = { ...data.entry, note: data.entry.note ? await encryptField(data.entry.note, context.userId) : null };
+    const e = {
+      ...data.entry,
+      note: data.entry.note ? await encryptField(data.entry.note, context.userId) : null,
+    };
     if (e.repeat) {
       const res = await context.supabase.from("recurring_entries").insert({
         kind: e.kind,
@@ -158,6 +190,7 @@ export const addEntry = createServerFn({ method: "POST" })
         note: e.note,
         frequency: e.repeat,
         next_date: e.date,
+        due_day: dayOfMonth(e.date),
       });
       fail(res.error);
       await applyRecurring(context.supabase, data.today);
@@ -177,10 +210,15 @@ export const addEntry = createServerFn({ method: "POST" })
 
 export const updateEntry = createServerFn({ method: "POST" })
   .middleware([requireVerified])
-  .inputValidator((d) => z.object({ id: z.string().uuid(), entry: entryInput.omit({ repeat: true }) }).parse(d))
+  .validator((d) =>
+    z.object({ id: z.string().uuid(), entry: entryInput.omit({ repeat: true }) }).parse(d),
+  )
   .handler(async ({ data, context }) => {
     const { encryptField } = await import("./private-fields.server");
-    const e = { ...data.entry, note: data.entry.note ? await encryptField(data.entry.note, context.userId) : null };
+    const e = {
+      ...data.entry,
+      note: data.entry.note ? await encryptField(data.entry.note, context.userId) : null,
+    };
     const res = await context.supabase
       .from("transactions")
       .update({
@@ -200,7 +238,7 @@ const idInput = (d: unknown) => z.object({ id: z.string().uuid() }).parse(d);
 
 export const deleteEntry = createServerFn({ method: "POST" })
   .middleware([requireVerified])
-  .inputValidator(idInput)
+  .validator(idInput)
   .handler(async ({ data, context }) => {
     fail((await context.supabase.from("transactions").delete().eq("id", data.id)).error);
     return { ok: true };
@@ -209,27 +247,37 @@ export const deleteEntry = createServerFn({ method: "POST" })
 export const listRecurring = createServerFn({ method: "GET" })
   .middleware([requireVerified])
   .handler(async ({ context }) => {
-    const res = await context.supabase.from("recurring_entries").select("*").order("next_date").limit(100);
+    const res = await context.supabase
+      .from("recurring_entries")
+      .select("*")
+      .order("next_date")
+      .limit(100);
     fail(res.error);
     return res.data.map((r) => ({ ...r, amount: Number(r.amount) }));
   });
 
 export const setRecurringActive = createServerFn({ method: "POST" })
   .middleware([requireVerified])
-  .inputValidator((d) => z.object({ id: z.string().uuid(), active: z.boolean(), today: date }).parse(d))
+  .validator((d) => z.object({ id: z.string().uuid(), active: z.boolean(), today: date }).parse(d))
   .handler(async ({ data, context }) => {
-    // Restarting a paused item starts from today, so paused weeks are not filled in.
-    const res = await context.supabase
-      .from("recurring_entries")
-      .update(data.active ? { active: true, next_date: data.today } : { active: false })
-      .eq("id", data.id);
+    let change: { active: boolean; next_date?: string } = { active: data.active };
+    if (data.active) {
+      const found = await context.supabase
+        .from("recurring_entries")
+        .select("next_date, due_day, frequency")
+        .eq("id", data.id)
+        .single();
+      fail(found.error);
+      change = { active: true, next_date: resumeDate(data.today, found.data) };
+    }
+    const res = await context.supabase.from("recurring_entries").update(change).eq("id", data.id);
     fail(res.error);
     return { ok: true };
   });
 
 export const deleteRecurring = createServerFn({ method: "POST" })
   .middleware([requireVerified])
-  .inputValidator(idInput)
+  .validator(idInput)
   .handler(async ({ data, context }) => {
     fail((await context.supabase.from("recurring_entries").delete().eq("id", data.id)).error);
     return { ok: true };
@@ -238,27 +286,45 @@ export const deleteRecurring = createServerFn({ method: "POST" })
 export const listBills = createServerFn({ method: "GET" })
   .middleware([requireVerified])
   .handler(async ({ context }) => {
-    const res = await context.supabase.from("bills").select("*").eq("paid", false).order("due_date").limit(100);
+    const res = await context.supabase
+      .from("bills")
+      .select("*")
+      .eq("paid", false)
+      .order("due_date")
+      .limit(100);
     fail(res.error);
     return res.data.map((b) => ({ ...b, amount: Number(b.amount) }));
   });
 
 export const addBill = createServerFn({ method: "POST" })
   .middleware([requireVerified])
-  .inputValidator((d) =>
-    z.object({ name: z.string().min(1).max(60), amount: money, dueDate: date, repeatsMonthly: z.boolean() }).parse(d),
+  .validator((d) =>
+    z
+      .object({
+        name: z.string().min(1).max(60),
+        amount: money,
+        dueDate: date,
+        repeatsMonthly: z.boolean(),
+      })
+      .parse(d),
   )
   .handler(async ({ data, context }) => {
-    const res = await context.supabase
-      .from("bills")
-      .insert({ name: data.name, amount: data.amount, due_date: data.dueDate, repeats_monthly: data.repeatsMonthly });
+    const res = await context.supabase.from("bills").insert({
+      name: data.name,
+      amount: data.amount,
+      due_date: data.dueDate,
+      due_day: dayOfMonth(data.dueDate),
+      repeats_monthly: data.repeatsMonthly,
+    });
     fail(res.error);
     return { ok: true };
   });
 
 export const markBillPaid = createServerFn({ method: "POST" })
   .middleware([requireVerified])
-  .inputValidator((d) => z.object({ id: z.string().uuid(), today: date, addExpense: z.boolean() }).parse(d))
+  .validator((d) =>
+    z.object({ id: z.string().uuid(), today: date, addExpense: z.boolean() }).parse(d),
+  )
   .handler(async ({ data, context }) => {
     const found = await context.supabase.from("bills").select("*").eq("id", data.id).maybeSingle();
     fail(found.error);
@@ -266,7 +332,7 @@ export const markBillPaid = createServerFn({ method: "POST" })
     if (!bill) throw new Error("Bill not found");
     const res = await context.supabase
       .from("bills")
-      .update(bill.repeats_monthly ? { due_date: addMonths(bill.due_date, 1) } : { paid: true })
+      .update(bill.repeats_monthly ? nextMonthlyDue(bill.due_date, bill.due_day) : { paid: true })
       .eq("id", bill.id)
       .eq("paid", false)
       .eq("due_date", bill.due_date)
@@ -287,7 +353,7 @@ export const markBillPaid = createServerFn({ method: "POST" })
 
 export const deleteBill = createServerFn({ method: "POST" })
   .middleware([requireVerified])
-  .inputValidator(idInput)
+  .validator(idInput)
   .handler(async ({ data, context }) => {
     fail((await context.supabase.from("bills").delete().eq("id", data.id)).error);
     return { ok: true };
@@ -295,9 +361,12 @@ export const deleteBill = createServerFn({ method: "POST" })
 
 export const addToGoal = createServerFn({ method: "POST" })
   .middleware([requireVerified])
-  .inputValidator((d) => z.object({ id: z.string().uuid(), amount: money }).parse(d))
+  .validator((d) => z.object({ id: z.string().uuid(), amount: money }).parse(d))
   .handler(async ({ data, context }) => {
-    const res = await context.supabase.rpc("contribute_goal", { _id: data.id, _amount: data.amount });
+    const res = await context.supabase.rpc("contribute_goal", {
+      _id: data.id,
+      _amount: data.amount,
+    });
     fail(res.error);
     return { ok: true };
   });
@@ -313,7 +382,7 @@ const importRow = z.object({
 /** Which statement rows match an entry the user already has (same date, type and amount). */
 export const findDuplicates = createServerFn({ method: "POST" })
   .middleware([requireVerified])
-  .inputValidator((d) => z.object({ from: date, to: date }).parse(d))
+  .validator((d) => z.object({ from: date, to: date }).parse(d))
   .handler(async ({ data, context }) => {
     const res = await context.supabase
       .from("transactions")
@@ -328,19 +397,21 @@ export const findDuplicates = createServerFn({ method: "POST" })
 
 export const importEntries = createServerFn({ method: "POST" })
   .middleware([requireVerified])
-  .inputValidator((d) => z.object({ rows: z.array(importRow).min(1).max(500) }).parse(d))
+  .validator((d) => z.object({ rows: z.array(importRow).min(1).max(500) }).parse(d))
   .handler(async ({ data, context }) => {
     const { encryptField } = await import("./private-fields.server");
     const res = await context.supabase.from("transactions").insert(
-      await Promise.all(data.rows.map(async (r) => ({
-        kind: r.kind,
-        amount: r.amount,
-        category: r.category,
-        note: r.description ? await encryptField(r.description, context.userId) : null,
-        occurred_on: r.date,
-        payment_mode: "bank",
-        source: "import",
-      }))),
+      await Promise.all(
+        data.rows.map(async (r) => ({
+          kind: r.kind,
+          amount: r.amount,
+          category: r.category,
+          note: r.description ? await encryptField(r.description, context.userId) : null,
+          occurred_on: r.date,
+          payment_mode: "bank",
+          source: "import",
+        })),
+      ),
     );
     fail(res.error);
     return { added: data.rows.length };
@@ -348,7 +419,7 @@ export const importEntries = createServerFn({ method: "POST" })
 
 export const getTrends = createServerFn({ method: "GET" })
   .middleware([requireVerified])
-  .inputValidator((d) => z.object({ today: date }).parse(d))
+  .validator((d) => z.object({ today: date }).parse(d))
   .handler(async ({ data, context }) => {
     const current = monthStart(data.today);
     const from = `${Number(current.slice(0, 4)) - 2}-01-01`;
