@@ -63,6 +63,8 @@ export async function runBillReminders(origin: string) {
     });
     for (const { bill, offset, devices: targets } of due) {
       if (attempts >= MAX_SENDS_PER_RUN) break;
+      // Logged before the claim, so a failure here leaves the reminder due.
+      await logAccess(bill.user_id, "push reminder", "bills");
       // Claim first: a second run at the same moment gets no row back and sends nothing.
       const claimed = checked(
         await supabaseAdmin
@@ -75,18 +77,23 @@ export async function runBillReminders(origin: string) {
           .select("id"),
       );
       if (!claimed?.length) continue;
-      await logAccess(bill.user_id, "push reminder", "bills");
       const message = reminderNotification(bill.bill_type, offset);
       let delivered = 0;
       let failed = 0;
       for (const device of targets) {
         attempts += 1;
-        const token = await decryptField(device.token_enc, device.user_id);
-        const result = token ? await sendPush(token, message, origin) : "gone";
-        if (result === "sent") delivered += 1;
-        if (result === "failed") failed += 1;
-        if (result === "gone")
-          checked(await supabaseAdmin.from("push_devices").delete().eq("id", device.id));
+        try {
+          const token = await decryptField(device.token_enc, device.user_id);
+          const result = token ? await sendPush(token, message, origin) : "gone";
+          if (result === "sent") delivered += 1;
+          if (result === "failed") failed += 1;
+          if (result === "gone")
+            checked(await supabaseAdmin.from("push_devices").delete().eq("id", device.id));
+        } catch {
+          // A dropped connection counts as a failed send, so the claim below is released.
+          failed += 1;
+          console.error("A push reminder could not be sent to a device");
+        }
       }
       sent += delivered;
       // Nothing arrived anywhere: release the claim so a later run today tries again.

@@ -69,7 +69,7 @@ export function PushReminders({ consented }: { consented: boolean }) {
   return (
     <Panel
       title="Notifications on this device"
-      description="A push reminder 7 days before, 1 day before and on the due date. It names the type of bill, never the bill's name or amount."
+      description="A push reminder 7 days before, 1 day before and on the due date. It names the type of bill, never the bill's name or amount. They continue after the automatic sign-out; use Sign out to stop them on this browser."
     >
       <div className="mt-4 grid gap-3 text-sm">
         {!pushConfigured ? (

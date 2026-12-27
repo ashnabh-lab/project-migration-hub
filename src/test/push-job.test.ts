@@ -103,6 +103,12 @@ describe("daily reminder run", () => {
     expect(bill()?.["push_reminded_on"]).toBeNull();
     await expect(runBillReminders("https://app.example")).resolves.toMatchObject({ sent: 1 });
   });
+  it("keeps the reminder due when the connection drops", async () => {
+    send.mockRejectedValueOnce(new Error("network")).mockResolvedValue("sent");
+    await runBillReminders("https://app.example");
+    expect(bill()?.["push_reminded_on"]).toBeNull();
+    await expect(runBillReminders("https://app.example")).resolves.toMatchObject({ sent: 1 });
+  });
   it("forgets a browser that dropped its registration", async () => {
     send.mockResolvedValue("gone");
     await runBillReminders("https://app.example");

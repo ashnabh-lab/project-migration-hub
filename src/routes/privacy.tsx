@@ -78,8 +78,9 @@ function Page() {
               and bill consent and turn them on for a device. They are delivered through Google
               Firebase Cloud Messaging and say the type of bill and when it is due, never its name
               or amount. The identifier for your device is stored encrypted. Turn reminders off on
-              the Bills page, or withdraw consent to stop them on every device. Signing out stops
-              them on that browser.
+              the Bills page, or withdraw consent to stop them on every device. The Sign out button
+              stops them on that browser. The automatic sign-out after 15 minutes without activity
+              keeps them on, so that reminders still arrive.
             </p>
           </section>
           <section>
