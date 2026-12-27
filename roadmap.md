@@ -1,9 +1,15 @@
-# Migration tasks
+# Current project tasks
 
-- [x] Inspect source capabilities and preserve source files.
-- [x] Apply all source tables, grants and policies; verify transaction create/read/update/delete and remove test records.
-- [x] Verify imported routes, hosted sign-in entry, signed-in test account, clean build, and 18 tests.
-- [ ] Existing records and user identity import — awaiting CSV/JSON exports.
-- [ ] Published sign-in and domain cutover — awaiting publication.
-- [ ] Source main screens — unfinished in the supplied archive; awaiting completed source or approval for new implementation.
-- [ ] End-to-end financial UI, authenticator setup and imported-user access — awaiting finished source screens and user exports.
+- [ ] Trends: monthly/yearly charts, own three-month comparisons, sufficient-data explanations.
+- [ ] Goals: assumed-return calculator, progress, emergency fund, monthly challenges and streaks.
+- [ ] Bills: calendar, paid/disabled controls, 7/1/0-day reminder logic.
+- [ ] Portfolio: manual/CSV records, dated sample/manual prices, mix and concentration.
+- [ ] Market Insights: shared source-dated histories, admin approval, personal allocation drift alerts.
+- [ ] Privacy: separate consent/history/withdrawal, download/delete, policy, encryption and access logs.
+- [ ] Finish authenticator screen and private app navigation needed by these features.
+- [ ] Verify financial rules, real data writes, private access, browser flows and security review.
+- [ ] Email delivery: awaiting owned sender-domain setup.
+- [ ] Web push delivery: awaiting Firebase Messaging connection including web push.
+- [ ] Market approver and grievance contact: awaiting user's answers.
+- [ ] Historical records and identity import: awaiting original CSV/JSON exports.
+- [ ] Published delivery and sign-in verification: awaiting publication.
