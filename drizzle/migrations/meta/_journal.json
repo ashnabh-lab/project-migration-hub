@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798360625701,
+      "tag": "0000_import_finance_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798360650716,
+      "tag": "0001_import_bills_and_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798360706347,
+      "tag": "0002_import_family_finance",
+      "breakpoints": true
+    }
+  ]
+}

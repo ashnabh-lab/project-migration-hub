@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep TanStack Start and the target's pinned router versions; imported source uses the same stack.
+- Store migrated financial data in Lovable Cloud and use the generated Lovable Auth clients; original user identities require verified server-side mapping before records are released.
+- Preserve the archive's holding-page scope; do not present unfinished source screens as working financial features.

@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "code",
+    "source": "TanStack Start, seven page routes and finance helpers",
+    "outcome": "migrate",
+    "status": "imported",
+    "next_action": "Source app files preserved; target pinned TanStack versions retained; root blank starter replaced with an explicitly labeled migration preview. Build clean and 18 tests pass."
+  },
+  {
+    "capability": "schema",
+    "source": "14 tables and three aggregation/security functions",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "records",
+    "source": "No record exports included",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "User supplies CSV or JSON application table exports"
+  },
+  {
+    "capability": "auth identities",
+    "source": "Lovable Auth setup; no user export",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Provide original user IDs and emails. Existing-user identity mapping and verified first-login/new password setup remain pending; no credentials or old sessions are migrated."
+  },
+  {
+    "capability": "authorization",
+    "source": "Ownership policies and custom second-step verification",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Ownership and MFA policies preserved; matching server/session identity tested. Full MFA enrollment, session revocation, replay handling, cross-user data access and imported-user access remain unverified because source verification screen is unfinished and user exports are missing."
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "favicon only",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "external providers",
+    "source": "No payments, email, AI or analytics call sites detected",
+    "outcome": "none detected",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "public endpoints",
+    "source": "/api/auth/$",
+    "outcome": "migrate",
+    "status": "implemented",
+    "next_action": "Generated target /api/auth/* handler preserved. Complete sign-in callback on published host remains unverified."
+  },
+  {
+    "capability": "callbacks",
+    "source": "Auth callback through SDK",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Sign-in reaches hosted authorize URL; test account recognized. Published callback and imported-user first-login verification require publication and user export."
+  },
+  {
+    "capability": "webhooks",
+    "source": "None detected",
+    "outcome": "none detected",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "schedules",
+    "source": "Recurring finance entries applied on reads; no scheduled job",
+    "outcome": "preserve",
+    "status": "implemented",
+    "next_action": "Recurring helper preserved; actual recurring writes not exercised through unfinished source screens."
+  },
+  {
+    "capability": "secrets",
+    "source": "MFA_ENCRYPTION_KEY used by security helper",
+    "outcome": "migrate",
+    "status": "implemented",
+    "next_action": "Fresh MFA_ENCRYPTION_KEY generated securely. Existing authenticator credentials intentionally not imported; re-enrollment required."
+  },
+  {
+    "capability": "cutover",
+    "source": "No published domain supplied",
+    "outcome": "pending",
+    "status": "pending",
+    "next_action": "Publish and verify target sign-in"
+  },
+  {
+    "capability": "verification",
+    "source": "Source page routes are holding screens; index is blank starter",
+    "outcome": "preserve source scope",
+    "status": "partial",
+    "next_action": "All six holding pages and root preview checked in browser, signed-in test account recognized, 18 tests pass, database transaction create/read/update/delete checked and test record removed. No claim of end-to-end financial UI or MFA verification."
+  }
+]
